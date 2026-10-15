@@ -58,63 +58,63 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
 
   const labels = isEn
     ? {
-        back: "BACK TO RAID OVERVIEW",
-        subtitle: "RAID COMPENDIUM",
-        contents: "ON THIS PAGE",
-        next: "NEXT: GATE 02 — PHETUS AN KRAGMA",
-        previous: "PREVIOUS: GATE 01 — BELGARDIN",
-        home: "ALL GATES",
-        searchPlaceholder: "Search mechanic or pattern (e.g. medusa, pizza, stagger, 190, counter...)",
-        filterAll: "All",
-        filterWipe: "Wipe Risk",
-        filterImportant: "Important",
-        filterNormal: "Normal",
-        expandAll: "Expand All",
-        collapseAll: "Collapse All",
-        clearSearch: "Clear",
-        noResults: "No mechanics or patterns found matching your search.",
-        resetFilters: "Reset filters",
-        copyGuideLink: "Share Guide",
-        copiedToast: "Link copied to clipboard!",
-        jumpTo: "Jump to section",
-        bossTitle: "BELGARDIN",
-        bossSubtitle: "Apostle of the Nightmare · Kazeros Raid Act 2",
-        gate1Tab: "GATE 01 · BELGARDIN",
-        gate2Tab: "GATE 02 · PHETUS AN KRAGMA",
-        playersBadge: "8 PLAYERS",
-        weaknessBadge: "HOLY WEAKNESS",
-        diffBadge: "NORMAL & NIGHTMARE",
-        hpBarTitle: "Boss HP Timeline",
-      }
+      back: "BACK TO RAID OVERVIEW",
+      subtitle: "RAID COMPENDIUM",
+      contents: "ON THIS PAGE",
+      next: "NEXT: GATE 02 — PHETUS AN KRAGMA",
+      previous: "PREVIOUS: GATE 01 — BELGARDIN",
+      home: "ALL GATES",
+      searchPlaceholder: "Search mechanic or pattern (e.g. medusa, pizza, stagger, 190, counter...)",
+      filterAll: "All",
+      filterWipe: "Wipe Risk",
+      filterImportant: "Important",
+      filterNormal: "Normal",
+      expandAll: "Expand All",
+      collapseAll: "Collapse All",
+      clearSearch: "Clear",
+      noResults: "No mechanics or patterns found matching your search.",
+      resetFilters: "Reset filters",
+      copyGuideLink: "Share Guide",
+      copiedToast: "Link copied to clipboard!",
+      jumpTo: "Jump to section",
+      bossTitle: "BELGARDIN",
+      bossSubtitle: "Apostle of the Nightmare · Kazeros Raid Act 2",
+      gate1Tab: "GATE 01 · BELGARDIN",
+      gate2Tab: "GATE 02 · PHETUS AN KRAGMA",
+      playersBadge: "8 PLAYERS",
+      weaknessBadge: "HOLY WEAKNESS",
+      diffBadge: "NORMAL & NIGHTMARE",
+      hpBarTitle: "Boss HP Timeline",
+    }
     : {
-        back: "VOLVER AL RESUMEN DEL RAID",
-        subtitle: "COMPENDIO DE RAID",
-        contents: "EN ESTA PÁGINA",
-        next: "SIGUIENTE: PUERTA 02 — PHETUS AN KRAGMA",
-        previous: "ANTERIOR: PUERTA 01 — BELGARDIN",
-        home: "TODAS LAS PUERTAS",
-        searchPlaceholder: "Buscar mecánica o patrón (ej. medusa, pizza, stagger, 190, counter...)",
-        filterAll: "Todos",
-        filterWipe: "Riesgo de Wipe",
-        filterImportant: "Importantes",
-        filterNormal: "Normales",
-        expandAll: "Expandir todos",
-        collapseAll: "Colapsar todos",
-        clearSearch: "Limpiar",
-        noResults: "No se han encontrado mecánicas ni patrones con ese término.",
-        resetFilters: "Restablecer filtros",
-        copyGuideLink: "Compartir guía",
-        copiedToast: "¡Enlace copiado al portapapeles!",
-        jumpTo: "Ir a sección",
-        bossTitle: "BELGARDIN",
-        bossSubtitle: "Apóstol de la Pesadilla · Raid de Kazeros Acto 2",
-        gate1Tab: "PUERTA 01 · BELGARDIN",
-        gate2Tab: "PUERTA 02 · PHETUS AN KRAGMA",
-        playersBadge: "8 JUGADORES",
-        weaknessBadge: "DEBILIDAD A LUZ",
-        diffBadge: "NORMAL Y PESADILLA",
-        hpBarTitle: "Línea Temporal de HP",
-      };
+      back: "VOLVER AL RESUMEN DEL RAID",
+      subtitle: "COMPENDIO DE RAID",
+      contents: "EN ESTA PÁGINA",
+      next: "SIGUIENTE: PUERTA 02 — PHETUS AN KRAGMA",
+      previous: "ANTERIOR: PUERTA 01 — BELGARDIN",
+      home: "TODAS LAS PUERTAS",
+      searchPlaceholder: "Buscar mecánica o patrón (ej. medusa, pizza, stagger, 190, counter...)",
+      filterAll: "Todos",
+      filterWipe: "Riesgo de wipe",
+      filterImportant: "Importantes",
+      filterNormal: "Normales",
+      expandAll: "Expandir todos",
+      collapseAll: "Colapsar todos",
+      clearSearch: "Limpiar",
+      noResults: "No se han encontrado mecánicas ni patrones con ese término.",
+      resetFilters: "Restablecer filtros",
+      copyGuideLink: "Compartir guía",
+      copiedToast: "¡Enlace copiado al portapapeles!",
+      jumpTo: "Ir a sección",
+      bossTitle: "BELGARDIN",
+      bossSubtitle: "Apóstol de la Pesadilla · Raid de Kazeros Acto 2",
+      gate1Tab: "PUERTA 01 · BELGARDIN",
+      gate2Tab: "PUERTA 02 · PHETUS AN KRAGMA",
+      playersBadge: "8 JUGADORES",
+      weaknessBadge: "DEBILIDAD A LUZ",
+      diffBadge: "NORMAL, HARD Y PESADILLA",
+      hpBarTitle: "Línea Temporal de HP",
+    };
 
   // Scrollspy & Back to Top listener
   useEffect(() => {
@@ -308,7 +308,7 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
               className="hero-action-chip"
             >
               <CircleAlert size={15} />
-              <span>{isEn ? "Key Mechanics" : "Mecánicas Clave"}</span>
+              <span>{isEn ? "Mechanics" : "Mecánicas"}</span>
               <span className="chip-count">5</span>
             </button>
             <button
@@ -317,7 +317,7 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
               className="hero-action-chip"
             >
               <Crosshair size={15} />
-              <span>{isEn ? "Attack Patterns" : "Patrones de Ataque"}</span>
+              <span>{isEn ? "Attack patterns" : "Patrones de ataque"}</span>
               <span className="chip-count">{gate.patterns.length}</span>
             </button>
             <button
@@ -326,7 +326,7 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
               className="hero-action-chip"
             >
               <ListChecks size={15} />
-              <span>{isEn ? "Cheatsheet" : "Hoja de Referencia"}</span>
+              <span>{isEn ? "Cheatsheet" : "Hoja de referencia"}</span>
             </button>
             <button
               type="button"
@@ -803,7 +803,7 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
       {/* Footer */}
       <footer className="footer">
         <div className="container footer-content">
-          <span>RAID ATLAS · LOST ARK · {isEn ? "Unofficial fan project" : "Proyecto de fans no oficial"}</span>
+          <span>LOST ARK · {isEn ? "Unofficial fan project" : "Proyecto de fans no oficial"}</span>
           <span>{isEn ? "Designed for Belgardin Raid Clear" : "Diseñado para la raid de Belgardin"}</span>
         </div>
       </footer>

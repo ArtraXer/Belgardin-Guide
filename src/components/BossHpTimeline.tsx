@@ -92,20 +92,20 @@ export default function BossHpTimeline({ language, onSelectMilestone }: BossHpTi
             <Sparkles size={13} />
             {isEn ? "BOSS HP BAR FLOW" : "LÍNEA TEMPORAL DE BARRAS DE VIDA"}
           </span>
-          <h3>{isEn ? "Major Mechanic Thresholds" : "Mecánicas clave por barras de vida"}</h3>
+          <h3>{isEn ? "Major mechanic thresholds" : "Mecánicas clave por barras de vida"}</h3>
         </div>
         <div className="hp-timeline-legend">
           <span className="legend-item legend-wipe">
             <span className="legend-dot" />
-            {isEn ? "Wipe Check" : "Riesgo Wipe"}
+            {isEn ? "Wipe check" : "Riesgo wipe"}
           </span>
           <span className="legend-item legend-important">
             <span className="legend-dot" />
-            {isEn ? "High Priority" : "Alta Prioridad"}
+            {isEn ? "High priority" : "Alta prioridad"}
           </span>
           <span className="legend-item legend-rumble">
             <span className="legend-dot" />
-            {isEn ? "Special Phase" : "Fase Rumble"}
+            {isEn ? "Rumble phase" : "Fase rumble"}
           </span>
         </div>
       </div>

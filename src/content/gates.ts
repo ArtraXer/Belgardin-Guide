@@ -1,4 +1,3 @@
-
 export type LocalizedText = {
   es: string;
   en: string;
@@ -83,7 +82,7 @@ const sections: GateSection[] = [
   },
   {
     id: "patterns",
-    title: { es: "Patrones de ataques", en: "Patterns" },
+    title: { es: "Patrones de ataque", en: "Attack patterns" },
     description: {
       es: "Ataques recurrentes y cómo responder a ellos.",
       en: "Recurring attacks and how to respond to them.",
@@ -165,7 +164,7 @@ export const gates: Record<1 | 2, GateContent> = {
           en: "Certain patterns apply permanent stacks. Reaching the limit results in death.",
         },
         nightmare: {
-          es: "Pesadilla: 6 letales",
+          es: "Pesadilla: 6 stacks",
           en: "Nightmare: 6 stacks",
         },
         normalHard: {

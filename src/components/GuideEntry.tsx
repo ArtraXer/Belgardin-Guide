@@ -45,15 +45,15 @@ export default function GuideEntry({
   const severityLabel =
     severity === "wipe"
       ? isEn
-        ? "Riesgo de Wipe"
-        : "Riesgo de Wipe"
+        ? "Riesgo de wipe"
+        : "Riesgo de wipe"
       : severity === "important"
-      ? isEn
-        ? "Importante"
-        : "Importante"
-      : isEn
-      ? "Normal"
-      : "Normal";
+        ? isEn
+          ? "Importante"
+          : "Importante"
+        : isEn
+          ? "Normal"
+          : "Normal";
 
   const kindLabel =
     type === "mechanic"
@@ -61,10 +61,10 @@ export default function GuideEntry({
         ? "MECÁNICA"
         : "MECÁNICA"
       : type === "rumble"
-      ? "RUMBLE"
-      : isEn
-      ? "PATRÓN"
-      : "PATRÓN";
+        ? "RUMBLE"
+        : isEn
+          ? "PATRÓN"
+          : "PATRÓN";
 
   const copyDirectLink = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -76,9 +76,8 @@ export default function GuideEntry({
     });
   };
 
-  const videoTitle = `${text(entry.title)} - ${
-    isEn ? "Explanatory video" : "Vídeo explicativo"
-  }`;
+  const videoTitle = `${text(entry.title)} - ${isEn ? "Explanatory video" : "Vídeo explicativo"
+    }`;
 
   const formatTimestamp = (seconds?: number) => {
     if (seconds === undefined) return "";
