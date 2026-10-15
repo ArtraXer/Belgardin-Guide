@@ -1,8 +1,18 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BookOpen, CircleAlert, Crosshair, Flame, ListChecks } from "lucide-react";
-import SiteHeader from "@/components/SiteHeader";
+import {
+    ArrowLeft,
+    ArrowRight,
+    BookOpen,
+    CircleAlert,
+    Crosshair,
+    Flame,
+    ListChecks,
+    Sun,
+    FlaskConical,
+    AlertTriangle,
+} from "lucide-react"; import SiteHeader from "@/components/SiteHeader";
 import { useLanguage } from "@/components/LanguageProvider";
 import { gates } from "@/content/gates";
 import GuideEntry from "@/components/GuideEntry";
@@ -57,7 +67,48 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
                 {gate.sections.map(section => {
                     const Icon = icons[section.id]; return <section className="content-section" id={section.id} key={section.id}>
                         <div className="section-title-row"><span className="brand-mark"><Icon size={18} /></span><div><h2>{section.title[lang]}</h2><p>{section.description[lang]}</p></div></div>
-                        {section.id === "overview" && <div className="placeholder-note">{labels.overviewNote}</div>}
+                        {section.id === "overview" && (
+                            <>
+                                {gateNumber === 1 && "overviewInfo" in gate && gate.overviewInfo && (
+                                    <div className="overview-grid">
+                                        <article className="overview-card">
+                                            <div className="overview-card-icon weakness-icon">
+                                                <Sun size={22} />
+                                            </div>
+                                            <h3>{gate.overviewInfo.weakness.title[lang]}</h3>
+                                            <strong>{gate.overviewInfo.weakness.value[lang]}</strong>
+                                            <p>{gate.overviewInfo.weakness.description[lang]}</p>
+                                        </article>
+
+                                        <article className="overview-card">
+                                            <div className="overview-card-icon consumables-icon">
+                                                <FlaskConical size={22} />
+                                            </div>
+                                            <h3>{gate.overviewInfo.consumables.title[lang]}</h3>
+                                            <ul>
+                                                {gate.overviewInfo.consumables.items[lang].map((item) => (
+                                                    <li key={item}>{item}</li>
+                                                ))}
+                                            </ul>
+                                        </article>
+
+                                        <article className="overview-card debuff-card">
+                                            <div className="overview-card-icon debuff-icon">
+                                                <AlertTriangle size={22} />
+                                            </div>
+                                            <h3>{gate.overviewInfo.debuff.title[lang]}</h3>
+                                            <p>{gate.overviewInfo.debuff.description[lang]}</p>
+                                            <div className="debuff-limit">
+                                                {gate.overviewInfo.debuff.nightmare[lang]}
+                                            </div>
+                                            <div className="debuff-limit">
+                                                {gate.overviewInfo.debuff.normalHard[lang]}
+                                            </div>
+                                        </article>
+                                    </div>
+                                )}
+                            </>
+                        )}
                         {section.id === "mechanics" && <div className="guide-entry-list">{gate.mechanics.map(entry => <GuideEntry key={entry.id} entry={entry} language={lang} type="mechanic" />)}</div>}
                         {section.id === "patterns" && <div className="guide-entry-list">{gate.patterns.map(entry => <GuideEntry key={entry.id} entry={entry} language={lang} type="pattern" />)}</div>}
                         {section.id === "rumble" && <div className="guide-entry-list">{gate.rumble.map(entry => <GuideEntry key={entry.id} entry={entry} language={lang} type="rumble" />)}</div>}

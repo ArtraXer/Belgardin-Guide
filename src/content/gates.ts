@@ -19,6 +19,27 @@ export type GuideEntryData = {
   videoEnd?: number;
 };
 
+type GateOverviewInfo = {
+  weakness: {
+    title: LocalizedText;
+    value: LocalizedText;
+    description: LocalizedText;
+  };
+  consumables: {
+    title: LocalizedText;
+    items: {
+      es: string[];
+      en: string[];
+    };
+  };
+  debuff: {
+    title: LocalizedText;
+    description: LocalizedText;
+    nightmare: LocalizedText;
+    normalHard: LocalizedText;
+  };
+};
+
 export type GateSection = {
   id: "overview" | "mechanics" | "patterns" | "rumble" | "cheatsheet";
   title: LocalizedText;
@@ -29,6 +50,7 @@ export type GateContent = {
   number: 1 | 2;
   image: string;
   summary: LocalizedText;
+  overviewInfo?: GateOverviewInfo;
   sections: GateSection[];
   mechanics: GuideEntryData[];
   patterns: GuideEntryData[];
@@ -87,9 +109,64 @@ export const gates: Record<1 | 2, GateContent> = {
     number: 1,
     image: "/images/boss-original.webp",
 
+
     summary: {
-      es: "Ejemplo de documentación para la primera puerta.",
-      en: "Example documentation for the first gate.",
+      es: "Todo lo que necesitas saber para superar la Puerta 1: mecánicas clave, patrones de ataque, consumibles y puntos críticos del combate.",
+      en: "Everything you need to clear Gate 1: key mechanics, attack patterns, consumables, and critical moments of the fight.",
+    },
+
+
+    overviewInfo: {
+      weakness: {
+        title: {
+          es: "Debilidad elemental",
+          en: "Elemental weakness",
+        },
+        value: {
+          es: "Luz",
+          en: "Holy",
+        },
+        description: {
+          es: "Lleva el set LoS (Light of Salvation).",
+          en: "Bring the LoS (Light of Salvation) card set.",
+        },
+      },
+      consumables: {
+        title: {
+          es: "Consumibles",
+          en: "Consumables",
+        },
+        items: {
+          es: [
+            "Atropina",
+            "Bombas oscuras",
+            "Objeto de Serca/Belgardin",
+          ],
+          en: [
+            "Atropine",
+            "Dark Grenades",
+            "Serca/Belgardin item",
+          ],
+        },
+      },
+      debuff: {
+        title: {
+          es: "Debuff permanente",
+          en: "Permanent debuff",
+        },
+        description: {
+          es: "Ciertos patrones aplican acumulaciones permanentes. Alcanzar el límite provoca la muerte.",
+          en: "Certain patterns apply permanent stacks. Reaching the limit results in death.",
+        },
+        nightmare: {
+          es: "Pesadilla: 6 stacks letales",
+          en: "Nightmare: 6 lethal stacks",
+        },
+        normalHard: {
+          es: "Normal y Hard: 10 stacks letales",
+          en: "Normal and Hard: 10 lethal stacks",
+        },
+      },
     },
 
     sections,
