@@ -5,6 +5,10 @@ export const metadata: Metadata = {
   title: "Belgardin Guide",
   description:
     "Guía bilingüe de Lost Ark con mecánicas, patterns, cheatsheets y vídeos de raid.",
+  icons: {
+    icon: "./favicon.ico",
+    shortcut: "./favicon.ico",
+  },
 };
 
 export default function RootLayout({
