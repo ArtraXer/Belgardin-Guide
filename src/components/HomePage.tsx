@@ -162,6 +162,23 @@ export default function HomePage() {
           <span className="footer-credits">
             {en ? "ArtraXer guide · Unofficial fan project" : "Guía de ArtraXer · Proyecto de fans no oficial"}
           </span>
+          <span className="footer-attribution">
+            {en ? (
+              <>Video clips from{" "}
+                <a href="https://www.youtube.com/@memorizer92" target="_blank" rel="noopener noreferrer">
+                  Memorizer
+                </a>
+                {" "}— mention for the reference footage.
+              </>
+            ) : (
+              <>Clips de vídeo de{" "}
+                <a href="https://www.youtube.com/@memorizer92" target="_blank" rel="noopener noreferrer">
+                  Memorizer
+                </a>
+                {" "}— mención por el material de referencia.
+              </>
+            )}
+          </span>
         </div>
       </footer>
     </>

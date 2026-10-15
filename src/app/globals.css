@@ -623,6 +623,24 @@ button, a {
     font-size: 0.8rem;
 }
 
+.footer-attribution {
+    color: #55546a;
+    font-size: 0.74rem;
+    font-style: italic;
+}
+
+.footer-attribution a {
+    color: #8b72c8;
+    text-decoration: none;
+    font-style: normal;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.footer-attribution a:hover {
+    color: #c4aaff;
+}
+
 @media (max-width: 860px) {
     .hero-content {
         padding: 110px 0 60px;

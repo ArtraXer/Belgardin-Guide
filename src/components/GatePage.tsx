@@ -805,6 +805,23 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
         <div className="container footer-content">
           <span>LOST ARK · {isEn ? "Unofficial fan project" : "Proyecto de fans no oficial"}</span>
           <span>{isEn ? "Designed for Belgardin Raid Clear" : "Diseñado para la raid de Belgardin"}</span>
+          <span className="footer-attribution">
+            {isEn ? (
+              <>Video clips from{" "}
+                <a href="https://www.youtube.com/@memorizer92" target="_blank" rel="noopener noreferrer">
+                  Memorizer
+                </a>
+                {" "}— mention for the reference footage.
+              </>
+            ) : (
+              <>Clips de vídeo de{" "}
+                <a href="https://www.youtube.com/@memorizer92" target="_blank" rel="noopener noreferrer">
+                  Memorizer
+                </a>
+                {" "}— mención por el material de referencia.
+              </>
+            )}
+          </span>
         </div>
       </footer>
     </>
