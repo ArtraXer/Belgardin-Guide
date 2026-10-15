@@ -445,17 +445,43 @@ export const gates: Record<1 | 2, GateContent> = {
         ],
         tips: [
           {
-            es: "IMPORTANTE: No tanquées el daño del láser. Espera a que lo dispare y después entra en el safe spot.",
-            en: "IMPORTANT: Do not tank the laser damage. Wait for him to fire it, then enter the safe spot."
+            es: "No tanquées el daño del láser. Espera a que lo dispare y después entra en el safe spot.",
+            en: "Do not tank the laser damage. Wait for him to fire it, then enter the safe spot."
           }
         ],
         severity: "important"
       },
       {
+        id: "triangle-corner",
+        title: {
+          es: "TRIANGLE CORNER",
+          en: "TRIANGLE CORNER",
+        },
+        summary: {
+          es: "Belgardin crea un triángulo a sus pies. El ataque golpea primero por fuera y después por dentro.",
+          en: "Belgardin creates a triangle beneath his feet. The attack hits the outside first and then the inside.",
+        },
+        instructions: [
+          {
+            es: "Cuando aparezca el triángulo bajo Belgardin, quédate dentro.",
+            en: "When the triangle appears beneath Belgardin, stay inside.",
+          },
+          {
+            es: "El ataque golpeará primero la zona exterior del triángulo.",
+            en: "The attack will hit the outer area of the triangle first.",
+          },
+          {
+            es: "Cuando el ataque se acerque, salta a una de las esquinas del triángulo para esquivar el golpe interior.",
+            en: "When the attack gets close, move to one of the triangle's corners to dodge the inner hit.",
+          },
+        ],
+        severity: "important",
+      },
+      {
         id: "coffin-swing",
         title: {
           es: "COFFIN SWING",
-          en: "COFFIN SING"
+          en: "COFFIN SWING"
         },
         summary: {
           es: "Caen ataúdes que tendremos que esquivar. Después, Belgardin arrastra un ataúd hacia delante, por lo que debemos alejarnos. A continuación, realiza tres golpes en abanico frontal (BACK SAFE). El tercer golpe alcanza a quienes están demasiado cerca. Por último, aparece un patrón de pizza.",
@@ -480,6 +506,34 @@ export const gates: Record<1 | 2, GateContent> = {
           }
         ],
         severity: "normal"
+      },
+      {
+        id: "coffin-beam",
+        title: {
+          es: "COFFIN BEAM",
+          en: "COFFIN BEAM",
+        },
+        summary: {
+          es: "Belgardin levanta las manos, brilla de color rojo y aparecen dos ataúdes. La forma en que caigan determina cómo esquivar el ataque.",
+          en: "Belgardin raises his hands, glows red, and two coffins appear. How they fall determines how to dodge the attack.",
+        },
+        instructions: [
+          {
+            es: "Si los dos ataúdes caen al mismo tiempo, quédate junto al boss, entre ambos ataúdes, y haz DPS.",
+            en: "If both coffins fall at the same time, stay next to the boss, between the two coffins, and deal DPS.",
+          },
+          {
+            es: "Si los ataúdes caen uno después del otro, cada uno provocará un ataque ONE-SHOT. Ten cuidado.",
+            en: "If the coffins fall one after the other, each one triggers a ONE-SHOT attack. Be careful.",
+          },
+        ],
+        tips: [
+          {
+            es: "Si caen uno a uno, puedes seguir pegando, pero recuerda que el ataque alcanza más de la mitad de Belgardin. Golpea primero al ataúd que caiga antes.",
+            en: "If they fall one at a time, you can keep attacking, but remember that the attack reaches more than half of Belgardin's body. Attack the coffin that falls first.",
+          },
+        ],
+        severity: "wipe",
       },
       {
         id: "holding-guard",
@@ -744,7 +798,293 @@ export const gates: Record<1 | 2, GateContent> = {
           }
         ],
         severity: "normal"
-      }
+      },
+      {
+        id: "guard-and-dps",
+        title: {
+          es: "GUARD & DPS",
+          en: "GUARD & DPS",
+        },
+        summary: {
+          es: "Belgardin baila y se teletransporta antes de envolverse, indicando que debes prepararte para un JUST GUARD. Después, aparece una zona roja que requiere hacer DPS a Belgardin para crear un safe spot.",
+          en: "Belgardin dances and teleports before wrapping himself up, signaling that you must prepare for a JUST GUARD. Afterwards, a red zone appears, requiring you to DPS Belgardin to create a safe spot.",
+        },
+        instructions: [
+          {
+            es: "Espera a que Belgardin baile y se teletransporte.",
+            en: "Wait for Belgardin to dance and teleport.",
+          },
+          {
+            es: "Cuando se envuelva, prepárate para ejecutar el JUST GUARD.",
+            en: "When he wraps himself up, prepare to perform the JUST GUARD.",
+          },
+          {
+            es: "Después del JUST GUARD, aparecerá una zona roja.",
+            en: "After the JUST GUARD, a red zone will appear.",
+          },
+          {
+            es: "Haz DPS a Belgardin para crear un safe spot dentro de la zona roja.",
+            en: "DPS Belgardin to create a safe spot inside the red zone.",
+          },
+        ],
+        severity: "normal",
+      },
+      {
+        id: "spacebar-and-counter",
+        title: {
+          es: "SPACE BAR & COUNTER",
+          en: "SPACE BAR & COUNTER",
+        },
+        summary: {
+          es: "Aparece humo morado alrededor de Belgardin. Cuando veas caer al fantasma, utiliza SPACE BAR. Después, será necesario realizar un COOP COUNTER entre tres personas.",
+          en: "Purple smoke appears around Belgardin. When you see the ghost fall, use SPACE BAR. Afterwards, three players must perform a COOP COUNTER.",
+        },
+        instructions: [
+          {
+            es: "Observa el humo morado que aparece alrededor de Belgardin.",
+            en: "Watch for the purple smoke that appears around Belgardin.",
+          },
+          {
+            es: "Cuando veas caer al fantasma, utiliza SPACE BAR.",
+            en: "When you see the ghost fall, use SPACE BAR.",
+          },
+          {
+            es: "Después, tres personas deben realizar el COOP COUNTER.",
+            en: "Afterwards, three players must perform the COOP COUNTER.",
+          },
+        ],
+        tips: [
+          {
+            es: "Quienes fallen el SPACE BAR no podrán realizar el COUNTER.",
+            en: "Players who fail the SPACE BAR will not be able to perform the COUNTER.",
+          },
+        ],
+        severity: "normal",
+      },
+      {
+        id: "spacebar-and-holding-guard",
+        title: {
+          es: "SPACE BAR & HOLDING GUARD",
+          en: "SPACE BAR & HOLDING GUARD",
+        },
+        summary: {
+          es: "La pantalla se vuelve borrosa y Belgardin carga una espada. Cuando vaya a golpear, utiliza SPACE BAR. Después, aparecerá una mirilla con un patrón amarillo que requiere un JUST GUARD en la dirección correcta.",
+          en: "The screen becomes blurry and Belgardin charges a sword. When he is about to strike, use SPACE BAR. Afterwards, an aiming reticle and a yellow pattern appear, requiring a JUST GUARD in the correct direction.",
+        },
+        instructions: [
+          {
+            es: "Cuando la pantalla se vuelva borrosa y Belgardin cargue una espada, prepárate.",
+            en: "When the screen becomes blurry and Belgardin charges a sword, get ready.",
+          },
+          {
+            es: "Justo cuando vaya a golpear, utiliza SPACE BAR.",
+            en: "Use SPACE BAR just as he is about to strike.",
+          },
+          {
+            es: "Después, aparecerá una mirilla junto con un patrón amarillo.",
+            en: "Afterwards, an aiming reticle and a yellow pattern will appear.",
+          },
+          {
+            es: "Cuando el patrón llegue al final, mantén pulsado JUST GUARD hacia la dirección desde la que comenzó.",
+            en: "When the pattern reaches the end, hold JUST GUARD in the direction where it started.",
+          },
+        ],
+        tips: [
+          {
+            es: "Quien falle el SPACE BAR no verá el patrón amarillo. Haz ping a la dirección correcta para ayudar a esos jugadores.",
+            en: "Players who fail SPACE BAR will not see the yellow pattern. Ping the correct direction to help them.",
+          },
+        ],
+        severity: "normal",
+      },
+      {
+        id: "boomerang",
+        title: {
+          es: "BOOMERANG",
+          en: "BOOMERANG",
+        },
+        summary: {
+          es: "Belgardin saca tres espadas y las unifica para lanzar tres boomerangs hacia cada lado. Después, se teletransporta hacia un jugador y realiza un ataque de pizza que explota en sentido horario.",
+          en: "Belgardin draws three swords and merges them to launch three boomerangs in each direction. Afterwards, he teleports to a player and performs a pizza attack that explodes clockwise.",
+        },
+        instructions: [
+          {
+            es: "Cuando Belgardin saque tres espadas y las unifique, prepárate para los boomerangs.",
+            en: "When Belgardin draws three swords and merges them, prepare for the boomerangs.",
+          },
+          {
+            es: "Esquiva los tres boomerangs que lanza hacia cada lado.",
+            en: "Dodge the three boomerangs he launches in each direction.",
+          },
+          {
+            es: "Después, Belgardin se teletransportará hacia un jugador.",
+            en: "Afterwards, Belgardin will teleport to a player.",
+          },
+          {
+            es: "Prepárate para el ataque de pizza y esquiva siguiendo el sentido horario de la explosión.",
+            en: "Prepare for the pizza attack and dodge according to the clockwise direction of the explosion.",
+          },
+        ],
+        severity: "normal",
+      },
+      {
+        id: "back-step-pizza",
+        title: {
+          es: "BACK STEP PIZZA",
+          en: "BACK STEP PIZZA",
+        },
+        summary: {
+          es: "Belgardin alza las manos y absorbe un aura lila antes de retroceder y ejecutar dos ataques de pizza. Finalmente, lanza espinas hacia el jugador con el aggro.",
+          en: "Belgardin raises his hands and absorbs a purple aura before stepping backwards and performing two pizza attacks. Finally, he launches spikes at the player with aggro.",
+        },
+        instructions: [
+          {
+            es: "Cuando Belgardin alce las manos y absorba el aura lila, prepárate para el ataque.",
+            en: "When Belgardin raises his hands and absorbs the purple aura, prepare for the attack.",
+          },
+          {
+            es: "Esquiva los dos ataques de pizza que realiza después de retroceder.",
+            en: "Dodge the two pizza attacks he performs after stepping backwards.",
+          },
+          {
+            es: "Tras las pizzas, Belgardin lanzará espinas hacia el jugador con el aggro.",
+            en: "After the pizza attacks, Belgardin will launch spikes at the player with aggro.",
+          },
+        ],
+        severity: "normal",
+      },
+      {
+        id: "teleport-grab",
+        title: {
+          es: "TELEPORT GRAB",
+          en: "TELEPORT GRAB",
+        },
+        summary: {
+          es: "Belgardin salta hacia delante y se teletransporta hacia un jugador para agarrarlo. Si no consigue agarrar a nadie, vuelve a teletransportarse y prepara un ataque ONE-SHOT que requiere un JUST GUARD y una reacción rápida.",
+          en: "Belgardin jumps forward and teleports to a player to grab them. If he fails to grab anyone, he teleports again and prepares a ONE-SHOT attack that requires a JUST GUARD and a quick reaction.",
+        },
+        instructions: [
+          {
+            es: "Cuando Belgardin salte hacia delante y se teletransporte, prepárate para que intente agarrar a un jugador.",
+            en: "When Belgardin jumps forward and teleports, prepare for his attempt to grab a player.",
+          },
+          {
+            es: "Si consigue agarrar a alguien, el patrón continúa con esa acción.",
+            en: "If he successfully grabs someone, the pattern continues with that action.",
+          },
+          {
+            es: "Si no agarra a nadie, volverá a teletransportarse. Haz un JUST GUARD hacia Belgardin.",
+            en: "If he fails to grab anyone, he will teleport again. Perform a JUST GUARD towards Belgardin.",
+          },
+          {
+            es: "Inmediatamente después del JUST GUARD, muévete rápidamente a su espalda para evitar el ataque ONE-SHOT.",
+            en: "Immediately after the JUST GUARD, quickly move behind him to avoid the ONE-SHOT attack.",
+          },
+        ],
+        tips: [
+          {
+            es: "IMPORTANTE: después del JUST GUARD, no te quedes delante de Belgardin. Muévete rápidamente a su espalda para evitar el ONE-SHOT.",
+            en: "IMPORTANT: after the JUST GUARD, do not stay in front of Belgardin. Quickly move behind him to avoid the ONE-SHOT.",
+          },
+        ],
+        severity: "wipe",
+      },
+      {
+        id: "x-attack",
+        title: {
+          es: "X",
+          en: "X",
+        },
+        summary: {
+          es: "Belgardin brilla por encima de su cabeza y saca una espada con la mano derecha. Golpea dos veces hacia delante, se teletransporta y termina con un ataque en forma de X también frontal.",
+          en: "Belgardin glows above his head and draws a sword with his right hand. He strikes forward twice, teleports, and finishes with a frontal X-shaped attack.",
+        },
+        instructions: [
+          {
+            es: "Cuando Belgardin brille por encima de la cabeza y saque una espada con la mano derecha, prepárate para el patrón.",
+            en: "When Belgardin glows above his head and draws a sword with his right hand, prepare for the pattern.",
+          },
+          {
+            es: "Esquiva los dos golpes frontales.",
+            en: "Dodge the two frontal strikes.",
+          },
+          {
+            es: "Después de teletransportarse, prepárate para el ataque en forma de X.",
+            en: "After he teleports, prepare for the X-shaped attack.",
+          },
+          {
+            es: "Evita el ataque en X manteniéndote fuera de su frontal.",
+            en: "Avoid the X-shaped attack by staying out of his frontal area.",
+          },
+        ],
+        severity: "normal",
+      },
+      {
+        id: "spacebar-and-medusa",
+        title: {
+          es: "SPACE BAR & MEDUSA",
+          en: "SPACE BAR & MEDUSA",
+        },
+        summary: {
+          es: "Belgardin se mueve con un charco bajo sus pies y un halo a su espalda. Aléjate y utiliza SPACE BAR al ver el pulso blanco. Después, observa el tamaño del halo para saber hacia dónde mirar.",
+          en: "Belgardin moves with a puddle beneath his feet and a halo behind his back. Move away and use SPACE BAR when you see the white pulse. Then, watch the halo's size to determine which direction to face.",
+        },
+        instructions: [
+          {
+            es: "Cuando Belgardin empiece a moverse con un charco bajo sus pies y un halo a su espalda, aléjate.",
+            en: "When Belgardin starts moving with a puddle beneath his feet and a halo behind his back, move away.",
+          },
+          {
+            es: "Utiliza SPACE BAR cuando veas el pulso blanco.",
+            en: "Use SPACE BAR when you see the white pulse.",
+          },
+          {
+            es: "Observa el halo que aparece a su espalda.",
+            en: "Watch the halo behind his back.",
+          },
+          {
+            es: "Si el halo se hace más pequeño, mira hacia Belgardin.",
+            en: "If the halo gets smaller, look towards Belgardin.",
+          },
+          {
+            es: "Si el halo se hace más grande, mira hacia fuera, alejándote de Belgardin.",
+            en: "If the halo gets bigger, look outward, away from Belgardin.",
+          },
+        ],
+        tips: [
+          {
+            es: "Fíjate en cómo cambia el tamaño del halo para saber hacia dónde mirar y evitar el patrón.",
+            en: "Watch how the halo changes size to determine which direction to face and avoid the pattern.",
+          },
+        ],
+        severity: "important",
+      },
+      {
+        id: "back-step-coop-counter",
+        title: {
+          es: "Back step + COOP COUNTER",
+          en: "Back Step + COOP COUNTER",
+        },
+        summary: {
+          es: "Belgardin brillará con el aura azul de counter y se moverá dos veces hacia atrás.",
+          en: "Belgardin will glow with the blue counter aura and move backwards twice.",
+        },
+        instructions: [
+          {
+            es: "Prepárate para hacer COOP COUNTER cuando Belgardin brille con el aura azul.",
+            en: "Prepare to perform the COOP COUNTER when Belgardin glows with the blue aura.",
+          },
+          {
+            es: "Belgardin se moverá dos veces hacia atrás. Es muy difícil reaccionar a tiempo, así que ten cuidado.",
+            en: "Belgardin will move backwards twice. It is very difficult to react in time, so be careful.",
+          },
+          {
+            es: "Si se falla el counter, Belgardin realizará un ataque de lluvia mientras se mueve.",
+            en: "If the counter fails, Belgardin will perform a rain attack while moving.",
+          },
+        ],
+        severity: "important",
+      },
     ],
 
     rumble: [
