@@ -1,201 +1,326 @@
-import { AlertTriangle, ShieldAlert, ChevronDown } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import {
+  AlertTriangle,
+  ShieldAlert,
+  ChevronDown,
+  Eye,
+  ListOrdered,
+  Lightbulb,
+  ExternalLink,
+  Copy,
+  Check,
+  Maximize2,
+  X,
+  Play,
+  Swords,
+  Flame,
+} from "lucide-react";
 import type { GuideEntryData } from "@/content/gates";
+import YouTubeClipPlayer from "@/components/YouTubeClipPlayer";
 
 type GuideEntryProps = {
-    entry: GuideEntryData;
-    language: "es" | "en";
-    type: "mechanic" | "pattern" | "rumble";
+  entry: GuideEntryData;
+  language: "es" | "en";
+  type: "mechanic" | "pattern" | "rumble";
+  isOpen?: boolean;
+  onToggle?: (open: boolean) => void;
 };
 
 export default function GuideEntry({
-    entry,
-    language,
-    type,
+  entry,
+  language,
+  type,
+  isOpen,
+  onToggle,
 }: GuideEntryProps) {
-    const text = (value: { es: string; en: string }) => value[language];
+  const [copied, setCopied] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
-    const severity = entry.severity ?? "normal";
+  const text = (value: { es: string; en: string }) => value[language];
+  const severity = entry.severity ?? "normal";
+  const isEn = language === "en";
 
-    const severityLabel =
-        severity === "wipe"
-            ? language === "es"
-                ? "Riesgo de wipe"
-                : "Wipe risk"
-            : severity === "important"
-                ? language === "es"
-                    ? "Importante"
-                    : "Important"
-                : language === "es"
-                    ? "Normal"
-                    : "Normal";
+  const severityLabel =
+    severity === "wipe"
+      ? isEn
+        ? "Riesgo de Wipe"
+        : "Riesgo de Wipe"
+      : severity === "important"
+      ? isEn
+        ? "Importante"
+        : "Importante"
+      : isEn
+      ? "Normal"
+      : "Normal";
 
-    const kindLabel =
-        type === "mechanic"
-            ? language === "es"
-                ? "MECÁNICA"
-                : "MECHANIC"
-            : type === "rumble"
-                ? "RUMBLE"
-                : language === "es"
-                    ? "PATRÓN"
-                    : "PATTERN";
+  const kindLabel =
+    type === "mechanic"
+      ? isEn
+        ? "MECÁNICA"
+        : "MECÁNICA"
+      : type === "rumble"
+      ? "RUMBLE"
+      : isEn
+      ? "PATRÓN"
+      : "PATRÓN";
 
-    const videoTitle = `${text(entry.title)} - ${language === "es" ? "Vídeo explicativo" : "Explanatory video"
-        }`;
+  const copyDirectLink = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
+    const url = `${window.location.origin}${window.location.pathname}#${entry.id}`;
+    navigator.clipboard.writeText(url).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
 
-    const videoParams = new URLSearchParams();
+  const videoTitle = `${text(entry.title)} - ${
+    isEn ? "Explanatory video" : "Vídeo explicativo"
+  }`;
 
-    if (entry.videoStart !== undefined) {
-        videoParams.set("start", String(entry.videoStart));
-    }
+  const formatTimestamp = (seconds?: number) => {
+    if (seconds === undefined) return "";
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
+  };
 
-    if (entry.videoEnd !== undefined) {
-        videoParams.set("end", String(entry.videoEnd));
-    }
+  // Helper to highlight tactical terms in instructions
+  const highlightTacticalTerms = (instructionText: string) => {
+    const terms = [
+      "JUST GUARD",
+      "COUNTER",
+      "COOP COUNTER",
+      "STAGGER",
+      "SPACE BAR",
+      "BACK SAFE",
+      "DPS CHECK",
+      "SAFE SPOT",
+      "ONE-SHOT",
+      "WIPE",
+      "STUN",
+      "MEDUSA",
+    ];
 
-    const embedSrc = entry.videoId
-        ? `https://www.youtube.com/embed/${encodeURIComponent(entry.videoId)}?${videoParams.toString()}`
-        : null;
+    const regex = new RegExp(`\\b(${terms.join("|")})\\b`, "gi");
+    const parts = instructionText.split(regex);
 
-    const watchHref = entry.videoId
-        ? `https://www.youtube.com/watch?v=${encodeURIComponent(entry.videoId)}${entry.videoStart !== undefined
-            ? `&t=${entry.videoStart}s`
-            : ""
-        }`
-        : null;
+    return parts.map((part, i) => {
+      const isTerm = terms.some((t) => t.toLowerCase() === part.toLowerCase());
+      if (isTerm) {
+        return (
+          <span key={i} className="tactical-keyword">
+            {part}
+          </span>
+        );
+      }
+      return part;
+    });
+  };
 
-    return (
-        <details
-            className={`guide-entry ${severity !== "normal" ? `guide-entry-${severity}` : ""
-                }`}
-        >
-            <summary className="guide-entry-summary">
-                <div className="guide-entry-summary-content">
-                    <div className="guide-entry-top">
-                        <span className="guide-entry-badge">
-                            {severity === "wipe" ? (
-                                <ShieldAlert size={14} />
-                            ) : severity === "important" ? (
-                                <AlertTriangle size={14} />
-                            ) : null}
-                            {severityLabel}
-                        </span>
+  return (
+    <>
+      <details
+        id={entry.id}
+        open={isOpen}
+        onToggle={(e) => {
+          if (onToggle) {
+            onToggle((e.target as HTMLDetailsElement).open);
+          }
+        }}
+        className={`guide-card guide-card-${severity} guide-card-type-${type}`}
+      >
+        <summary className="guide-card-summary">
+          <div className="guide-card-summary-left">
+            <div className="guide-card-tags">
+              {/* HP Bar Milestone pill if available */}
+              {entry.hpBar && (
+                <span className="hp-milestone-tag">
+                  {isEn ? `${entry.hpBar} BARS` : `BARRA ${entry.hpBar}`}
+                </span>
+              )}
 
-                        <span className="guide-entry-kind">
-                            {kindLabel}
-                        </span>
-                    </div>
-
-                    <h3>{text(entry.title)}</h3>
-                </div>
-
-                <ChevronDown
-                    className="guide-entry-chevron"
-                    size={20}
-                    aria-hidden="true"
-                />
-            </summary>
-
-            <div className="guide-entry-content">
-                <p>{text(entry.summary)}</p>
-
-                {entry.recognition && (
-                    <section className="guide-entry-block">
-                        <h4>
-                            {language === "es"
-                                ? "Cómo identificarlo"
-                                : "How to recognize it"}
-                        </h4>
-
-                        <p>{text(entry.recognition)}</p>
-                    </section>
+              {/* Severity badge */}
+              <span className={`guide-severity-badge severity-${severity}`}>
+                {severity === "wipe" ? (
+                  <ShieldAlert size={13} className="badge-icon icon-wipe" />
+                ) : severity === "important" ? (
+                  <AlertTriangle size={13} className="badge-icon icon-important" />
+                ) : (
+                  <Swords size={13} className="badge-icon icon-normal" />
                 )}
+                {severityLabel}
+              </span>
 
-                <section className="guide-entry-block">
-                    <h4>
-                        {language === "es"
-                            ? "Cómo actuar"
-                            : "What to do"}
-                    </h4>
+              {/* Kind tag */}
+              <span className="guide-kind-tag">
+                {type === "rumble" ? (
+                  <Flame size={11} className="mr-1 inline text-orange-400" />
+                ) : null}
+                {kindLabel}
+              </span>
 
-                    <ol>
-                        {entry.instructions.map((step, index) => (
-                            <li key={`${entry.id}-step-${index}`}>
-                                {text(step)}
-                            </li>
-                        ))}
-                    </ol>
-                </section>
-
-                {entry.image && (
-                    <section className="entry-image">
-                        <h4>
-                            {language === "es"
-                                ? "Imagen de referencia"
-                                : "Reference image"}
-                        </h4>
-
-                        <a
-                            href={entry.image}
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            <img
-                                src={entry.image}
-                                alt={text(entry.title)}
-                                loading="lazy"
-                            />
-                        </a>
-                    </section>
-                )}
-
-                {entry.tips && entry.tips.length > 0 && (
-                    <section className="guide-entry-tips">
-                        <h4>
-                            {language === "es" ? "Consejos" : "Tips"}
-                        </h4>
-
-                        <ul>
-                            {entry.tips.map((tip, index) => (
-                                <li key={`${entry.id}-tip-${index}`}>
-                                    {text(tip)}
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
-                )}
-
-                {embedSrc && watchHref && (
-                    <section className="entry-video">
-                        <h4>
-                            {language === "es"
-                                ? "Vídeo explicativo"
-                                : "Explanatory video"}
-                        </h4>
-
-                        <div className="video-frame">
-                            <iframe
-                                src={embedSrc}
-                                title={videoTitle}
-                                loading="lazy"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerPolicy="strict-origin-when-cross-origin"
-                                allowFullScreen
-                            />
-                        </div>
-
-                        <a
-                            href={watchHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            {language === "es"
-                                ? "Abrir en YouTube ↗"
-                                : "Open on YouTube ↗"}
-                        </a>
-                    </section>
-                )}
+              {/* Has Video or Image Indicator */}
+              {entry.videoId && (
+                <span className="media-indicator" title={isEn ? "Includes video clip" : "Incluye clip de vídeo"}>
+                  <Play size={10} />
+                  <span>
+                    {entry.videoStart !== undefined
+                      ? entry.videoEnd !== undefined
+                        ? `${formatTimestamp(entry.videoStart)} - ${formatTimestamp(entry.videoEnd)}`
+                        : formatTimestamp(entry.videoStart)
+                      : "VIDEO"}
+                  </span>
+                </span>
+              )}
             </div>
-        </details>
-    );
+
+            <h3 className="guide-card-title">{text(entry.title)}</h3>
+          </div>
+
+          <div className="guide-card-summary-right">
+            <button
+              type="button"
+              onClick={copyDirectLink}
+              className="copy-link-btn"
+              title={isEn ? "Copy direct link" : "Copiar enlace directo"}
+              aria-label={isEn ? "Copy link to this mechanic" : "Copiar enlace a esta mecánica"}
+            >
+              {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+              <span className="copy-link-tooltip">
+                {copied ? (isEn ? "Copied!" : "¡Copiado!") : (isEn ? "Copy link" : "Copiar link")}
+              </span>
+            </button>
+
+            <span className="guide-chevron-box">
+              <ChevronDown className="guide-chevron-icon" size={18} aria-hidden="true" />
+            </span>
+          </div>
+        </summary>
+
+        <div className="guide-card-body">
+          {/* Summary */}
+          <div className="guide-lead-summary">
+            <p>{text(entry.summary)}</p>
+          </div>
+
+          {/* Recognition / Telegraph */}
+          {entry.recognition && (
+            <div className="guide-block block-recognition">
+              <div className="block-header">
+                <span className="block-icon">
+                  <Eye size={15} />
+                </span>
+                <h4>{isEn ? "How to Recognize It (Telegraph)" : "Cómo identificarlo (Indicadores visuales)"}</h4>
+              </div>
+              <p className="block-text">{text(entry.recognition)}</p>
+            </div>
+          )}
+
+          {/* Action Instructions */}
+          {entry.instructions && entry.instructions.length > 0 && (
+            <div className="guide-block block-instructions">
+              <div className="block-header">
+                <span className="block-icon">
+                  <ListOrdered size={15} />
+                </span>
+                <h4>{isEn ? "Execution Steps (What to do)" : "Pasos a seguir (Cómo resolverlo)"}</h4>
+              </div>
+              <ol className="steps-list">
+                {entry.instructions.map((step, index) => (
+                  <li key={`${entry.id}-step-${index}`} className="step-item">
+                    <span className="step-number">{index + 1}</span>
+                    <span className="step-text">{highlightTacticalTerms(text(step))}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          {/* Reference Image */}
+          {entry.image && (
+            <div className="guide-block block-image">
+              <div className="block-header">
+                <span className="block-icon">
+                  <Maximize2 size={15} />
+                </span>
+                <h4>{isEn ? "Reference Diagram & Arena Layout" : "Diagrama de referencia y posicionamiento"}</h4>
+              </div>
+              <div className="image-preview-wrapper" onClick={() => setLightboxOpen(true)}>
+                <img
+                  src={entry.image}
+                  alt={text(entry.title)}
+                  loading="lazy"
+                  className="guide-preview-img"
+                />
+                <div className="image-zoom-overlay">
+                  <Maximize2 size={18} />
+                  <span>{isEn ? "Click to enlarge" : "Clic para ampliar"}</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Pro Tips & Warnings */}
+          {entry.tips && entry.tips.length > 0 && (
+            <div className="guide-block block-tips">
+              <div className="block-header">
+                <span className="block-icon tip-icon">
+                  <Lightbulb size={15} />
+                </span>
+                <h4>{isEn ? "Raid Tips & Warnings" : "Consejos y puntos críticos"}</h4>
+              </div>
+              <ul className="tips-list">
+                {entry.tips.map((tip, index) => (
+                  <li key={`${entry.id}-tip-${index}`} className="tip-item">
+                    {text(tip)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Video Breakdown */}
+          {entry.videoId && (
+            <YouTubeClipPlayer
+              videoId={entry.videoId}
+              videoStart={entry.videoStart}
+              videoEnd={entry.videoEnd}
+              videoTitle={videoTitle}
+              language={language}
+              entryId={entry.id}
+              isParentOpen={isOpen}
+            />
+          )}
+        </div>
+      </details>
+
+      {/* Image Lightbox Modal */}
+      {lightboxOpen && entry.image && (
+        <div
+          className="image-lightbox-backdrop"
+          onClick={() => setLightboxOpen(false)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="lightbox-close-btn"
+              onClick={() => setLightboxOpen(false)}
+              aria-label={isEn ? "Close preview" : "Cerrar previsualización"}
+            >
+              <X size={20} />
+            </button>
+            <img src={entry.image} alt={text(entry.title)} className="lightbox-img" />
+            <div className="lightbox-caption">
+              <strong>{text(entry.title)}</strong> — {isEn ? "Reference Image" : "Imagen de referencia"}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
 }

@@ -5,7 +5,6 @@ export type LocalizedText = {
 };
 
 export type GuideEntryData = {
-
   id: string;
   title: LocalizedText;
   summary: LocalizedText;
@@ -17,6 +16,7 @@ export type GuideEntryData = {
   videoId?: string;
   videoStart?: number;
   videoEnd?: number;
+  hpBar?: number;
 };
 
 type GateOverviewInfo = {
@@ -48,6 +48,9 @@ export type GateSection = {
 
 export type GateContent = {
   number: 1 | 2;
+  bossName?: LocalizedText;
+  subtitle?: LocalizedText;
+  hpBarsTotal?: number;
   image: string;
   summary: LocalizedText;
   overviewInfo?: GateOverviewInfo;
@@ -107,20 +110,23 @@ const sections: GateSection[] = [
 export const gates: Record<1 | 2, GateContent> = {
   1: {
     number: 1,
+    bossName: { es: "Belgardin", en: "Belgardin" },
+    subtitle: { es: "Apóstol de la Pesadilla", en: "Apostle of the Nightmare" },
+    hpBarsTotal: 270,
     image: "/images/boss-original.webp",
 
 
     summary: {
-      es: "Todo lo que necesitas saber para superar la Puerta 1: mecánicas clave, patrones de ataque, consumibles y puntos críticos del combate.",
-      en: "Everything you need to clear Gate 1: key mechanics, attack patterns, consumables, and critical moments of the fight.",
+      es: "Todo lo que necesitas saber para superar la puerta 1: mecánicas, patrones de ataque, consumibles y puntos críticos del combate.",
+      en: "Everything you need to clear gate 1: mechanics, attack patterns, battle items, and critical moments of the fight.",
     },
 
 
     overviewInfo: {
       weakness: {
         title: {
-          es: "Debilidad elemental",
-          en: "Elemental weakness",
+          es: "DEBILIDAD ELEMENTAL",
+          en: "ELEMENTAL WEAKNESS",
         },
         value: {
           es: "Luz",
@@ -133,8 +139,8 @@ export const gates: Record<1 | 2, GateContent> = {
       },
       consumables: {
         title: {
-          es: "Consumibles",
-          en: "Consumables",
+          es: "CONSUMIBLES",
+          en: "BATTLE ITEMS",
         },
         items: {
           es: [
@@ -151,20 +157,20 @@ export const gates: Record<1 | 2, GateContent> = {
       },
       debuff: {
         title: {
-          es: "Debuff permanente",
-          en: "Permanent debuff",
+          es: "DEBUFF PERMANENTE",
+          en: "PERMANENT DEBUFF",
         },
         description: {
           es: "Ciertos patrones aplican acumulaciones permanentes. Alcanzar el límite provoca la muerte.",
           en: "Certain patterns apply permanent stacks. Reaching the limit results in death.",
         },
         nightmare: {
-          es: "Pesadilla: 6 stacks letales",
-          en: "Nightmare: 6 lethal stacks",
+          es: "Pesadilla: 6 letales",
+          en: "Nightmare: 6 stacks",
         },
         normalHard: {
-          es: "Normal y Hard: 10 stacks letales",
-          en: "Normal and Hard: 10 lethal stacks",
+          es: "Normal y Hard: 10 stacks",
+          en: "Normal and Hard: 10 stacks",
         },
       },
     },
@@ -174,6 +180,7 @@ export const gates: Record<1 | 2, GateContent> = {
     mechanics: [
       {
         id: "g1-mechanic-270-coffins",
+        hpBar: 270,
         title: {
           es: "Mecánica 270 — Ataúdes",
           en: "270 Mechanic — Coffins",
@@ -218,6 +225,7 @@ export const gates: Record<1 | 2, GateContent> = {
 
       {
         id: "g1-mechanic-240-coffin-counter-guard",
+        hpBar: 240,
         title: {
           es: "Mecánica 240 — Counter / Guard a los ataúdes",
           en: "240 Mechanic — Counter / Guard the Coffins",
@@ -262,6 +270,7 @@ export const gates: Record<1 | 2, GateContent> = {
 
       {
         id: "g1-mechanic-190-dps-check",
+        hpBar: 190,
         title: {
           es: "Mecánica 190 — DPS Check",
           en: "190 Mechanic — DPS Check",
@@ -274,7 +283,7 @@ export const gates: Record<1 | 2, GateContent> = {
           es: "La mecánica se activa al llegar a las 190 barras. Los ataques se agrupan en tres categorías: A, B y C.",
           en: "The mechanic starts at 190 HP bars. Attacks are grouped into three categories: A, B and C.",
         },
-        //image: "/images/belgardin/gate-one/patterns-dps-check-190.webp",
+        image: "/images/belgardin/gate-one/patterns-dps-check-190.webp",
         instructions: [
           {
             es: "Categoría A — Esquiva los rayos, que aplican el debuff al impactar. Los patrones posibles son Waffe x2, Cross, One-way x2 o Counter.",
@@ -291,8 +300,8 @@ export const gates: Record<1 | 2, GateContent> = {
         ],
         tips: [
           {
-            es: "Importante: cada golpe recibido aplica una desventaja de un 10 % de poder de ataque. Al llegar a 7 acumulaciones, el personaje queda inmovilizado.",
-            en: "Important: each hit applies a 10% attack power reduction. At 7 stacks, the character becomes immobilized.",
+            es: "Cada golpe recibido aplica una desventaja de un 10 % de poder de ataque. Al llegar a 7 acumulaciones, el personaje queda inmovilizado.",
+            en: "Each hit applies a 10% attack power reduction. At 7 stacks, the character becomes immobilized.",
           },
           {
             es: "Se recomienda utilizar atropina al inicio del DPS check.",
@@ -307,6 +316,7 @@ export const gates: Record<1 | 2, GateContent> = {
 
       {
         id: "just-guards-115",
+        hpBar: 115,
         title: {
           es: "Mecánica 115 - JUST GUARDS",
           en: "115 Bars - JUST GUARDS",
@@ -359,6 +369,7 @@ export const gates: Record<1 | 2, GateContent> = {
 
       {
         id: "stagger-check-75",
+        hpBar: 75,
         title: {
           es: "Mecánica 75 - STAGGER Check",
           en: "75 Bars - STAGGER Check",
@@ -638,8 +649,8 @@ export const gates: Record<1 | 2, GateContent> = {
         ],
         tips: [
           {
-            es: "IMPORTANTE: Si se falla el primer JUST GUARD, no habrá segundo JUST GUARD.",
-            en: "IMPORTANT: If the first JUST GUARD fails, there will be no second JUST GUARD."
+            es: "Si se falla el primer JUST GUARD, no habrá segundo JUST GUARD.",
+            en: "If the first JUST GUARD fails, there will be no second JUST GUARD."
           }
         ],
         severity: "normal"
@@ -1060,8 +1071,8 @@ export const gates: Record<1 | 2, GateContent> = {
         ],
         tips: [
           {
-            es: "IMPORTANTE: después del JUST GUARD, no te quedes delante de Belgardin. Muévete rápidamente a su espalda para evitar el ONE-SHOT.",
-            en: "IMPORTANT: after the JUST GUARD, do not stay in front of Belgardin. Quickly move behind him to avoid the ONE-SHOT.",
+            es: "Después del JUST GUARD, no te quedes delante de Belgardin. Muévete rápidamente a su espalda para evitar el ONE-SHOT.",
+            en: "After the JUST GUARD, do not stay in front of Belgardin. Quickly move behind him to avoid the ONE-SHOT.",
           },
         ],
         severity: "wipe",
@@ -1191,8 +1202,8 @@ export const gates: Record<1 | 2, GateContent> = {
         ],
         tips: [
           {
-            es: "IMPORTANTE: si un jugador falla el JUST GUARD, no podrá realizar el COUNTER posterior.",
-            en: "IMPORTANT: if a player fails the JUST GUARD, they will be unable to perform the subsequent COUNTER.",
+            es: "Si un jugador falla el JUST GUARD, no podrá realizar el COUNTER posterior.",
+            en: "If a player fails the JUST GUARD, they will be unable to perform the subsequent COUNTER.",
           },
         ],
         severity: "important",
@@ -1237,6 +1248,9 @@ export const gates: Record<1 | 2, GateContent> = {
 
   2: {
     number: 2,
+    bossName: { es: "Phetus an Kragma", en: "Phetus an Kragma" },
+    subtitle: { es: "Colosos de la Tempestad", en: "Colossi of the Tempest" },
+    hpBarsTotal: 280,
     image: "/images/gate-2.webp",
 
     summary: {
