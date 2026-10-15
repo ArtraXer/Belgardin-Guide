@@ -64,9 +64,9 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
                         {section.id === "cheatsheet" && <Cheatsheet image={gate.cheatsheet.image} alt={gate.cheatsheet.alt[lang]} language={lang} />}
                     </section>;
                 })}
-                <div className="gate-pagination"><Link href={gateNumber === 1 ? "/gates/2" : "/gates/1"} className="gate-link">{gateNumber === 1 ? labels.next : labels.previous} <ArrowRight size={16} /></Link><Link href="/" className="gate-link">{labels.home}</Link></div>
+                <div className="gate-pagination"><Link href={gateNumber === 1 ? `/${language}/gates/2` : `/${language}/gates/1`} className="gate-link">{gateNumber === 1 ? labels.next : labels.previous} <ArrowRight size={16} /></Link><Link href={`/${language}/`} className="gate-link">{labels.home}</Link></div>
             </div>
-        </div></main>
+        </div></main >
         <footer className="footer"><div className="container">RAID ATLAS · LOST ARK · {en ? "Unofficial fan project" : "Proyecto de fans no oficial"}</div></footer>
     </>;
 }

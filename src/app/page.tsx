@@ -1,3 +1,5 @@
-import { LanguageProvider } from "@/components/LanguageProvider";
-import HomePage from "@/components/HomePage";
-export default function Home() { return <LanguageProvider><HomePage /></LanguageProvider>; }
+import { redirect } from "next/navigation";
+
+export default function Home() {
+    redirect("/es");
+}

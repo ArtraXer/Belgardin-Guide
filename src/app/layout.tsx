@@ -3,9 +3,18 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Belgardin Guide",
-  description: "Guía bilingüe de Lost Ark con mecánicas, patterns, cheatsheets y vídeos de raid.",
+  description:
+    "Guía bilingüe de Lost Ark con mecánicas, patterns, cheatsheets y vídeos de raid.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="es"><body><div className="site-shell">{children}</div></body></html>;
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="es" suppressHydrationWarning>
+      <body>
+        <div className="site-shell">{children}</div>
+      </body>
+    </html>
+  );
 }
