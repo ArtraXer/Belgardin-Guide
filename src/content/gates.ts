@@ -181,8 +181,8 @@ export const gates: Record<1 | 2, GateContent> = {
         id: "g1-mechanic-270-coffins",
         hpBar: 270,
         title: {
-          es: "Mecánica 270 — Ataúdes",
-          en: "270 Mechanic — Coffins",
+          es: "Ataúdes",
+          en: "Coffins",
         },
         summary: {
           es: "Esta mecánica se repite cada 5 minutos y se mejora después de la primera vez. El grupo deberá coordinarse para realizar stagger a los ataúdes y utilizar las líneas para dirigir los fantasmas.",
@@ -226,8 +226,8 @@ export const gates: Record<1 | 2, GateContent> = {
         id: "g1-mechanic-240-coffin-counter-guard",
         hpBar: 240,
         title: {
-          es: "Mecánica 240 — Counter / Guard a los ataúdes",
-          en: "240 Mechanic — Counter / Guard the Coffins",
+          es: "Counter / Guard a los ataúdes",
+          en: "Counter / Guard the Coffins",
         },
         summary: {
           es: "Tras una cinemática, comienzan a aparecer charcos y el grupo debe realizar un JUST GUARD al jefe. Después, aparecen 4 ataúdes en los puntos diagonales de la arena, que requieren COUNTER o JUST GUARD mientras explotan.",
@@ -271,8 +271,8 @@ export const gates: Record<1 | 2, GateContent> = {
         id: "g1-mechanic-190-dps-check",
         hpBar: 190,
         title: {
-          es: "Mecánica 190 — DPS Check",
-          en: "190 Mechanic — DPS Check",
+          es: "DPS Check",
+          en: "DPS Check",
         },
         summary: {
           es: "Al llegar a las 190 barras de vida, la arena queda rodeada de ataúdes y comienza un DPS check. Los patrones aleatorios siguen un orden fijo dentro de las categorías A, B y C.",
@@ -317,8 +317,8 @@ export const gates: Record<1 | 2, GateContent> = {
         id: "just-guards-115",
         hpBar: 115,
         title: {
-          es: "Mecánica 115 - JUST GUARDS",
-          en: "115 Bars - JUST GUARDS",
+          es: "JUST GUARDS",
+          en: "JUST GUARDS",
         },
         summary: {
           es: "Belgardin se mueve al centro y encadena ataques de líneas moradas, JUST GUARDS hacia ataúdes y una secuencia final de JUST GUARDS.",
@@ -370,8 +370,8 @@ export const gates: Record<1 | 2, GateContent> = {
         id: "stagger-check-75",
         hpBar: 75,
         title: {
-          es: "Mecánica 75 - STAGGER Check",
-          en: "75 Bars - STAGGER Check",
+          es: "STAGGER Check",
+          en: "STAGGER Check",
         },
         summary: {
           es: "Tres clones aparecen en formación de triángulo invertido. Hay que completar el STAGGER de los tres al mismo tiempo o se reinicia el aturdimiento y es wipe.",
@@ -504,7 +504,10 @@ export const gates: Record<1 | 2, GateContent> = {
             en: "Then dodge the attacks from the other clones."
           }
         ],
-        severity: "normal"
+        severity: "normal",
+        videoId: "wyY55AEN63E",
+        videoStart: 544,
+        videoEnd: 553,
       },
       {
         id: "triangle-safe-spot",
@@ -536,7 +539,10 @@ export const gates: Record<1 | 2, GateContent> = {
             en: "Do not tank the laser damage. Wait for him to fire it, then enter the safe spot."
           }
         ],
-        severity: "important"
+        severity: "important",
+        videoId: "wyY55AEN63E",
+        videoStart: 554,
+        videoEnd: 575,
       },
       {
         id: "triangle-corner",
@@ -563,6 +569,9 @@ export const gates: Record<1 | 2, GateContent> = {
           },
         ],
         severity: "important",
+        videoId: "wyY55AEN63E",
+        videoStart: 839.5,
+        videoEnd: 849,
       },
       {
         id: "coffin-swing",
@@ -592,7 +601,10 @@ export const gates: Record<1 | 2, GateContent> = {
             en: "Prepare to dodge the pizza pattern that appears at the end."
           }
         ],
-        severity: "normal"
+        severity: "normal",
+        videoId: "wyY55AEN63E",
+        videoStart: 576,
+        videoEnd: 592,
       },
       {
         id: "coffin-beam",
@@ -621,6 +633,9 @@ export const gates: Record<1 | 2, GateContent> = {
           },
         ],
         severity: "wipe",
+        videoId: "wyY55AEN63E",
+        videoStart: 849.5,
+        videoEnd: 876,
       },
       {
         id: "holding-guard",
@@ -652,7 +667,10 @@ export const gates: Record<1 | 2, GateContent> = {
             en: "If the first JUST GUARD fails, there will be no second JUST GUARD."
           }
         ],
-        severity: "normal"
+        severity: "normal",
+        videoId: "wyY55AEN63E",
+        videoStart: 593,
+        videoEnd: 600,
       },
       {
         id: "butterfly",
@@ -678,7 +696,10 @@ export const gates: Record<1 | 2, GateContent> = {
             en: "If the first strike hits someone, the player who was hit must be careful: Belgardin will turn toward them, and the only safe spot will be behind him."
           }
         ],
-        severity: "normal"
+        severity: "normal",
+        videoId: "wyY55AEN63E",
+        videoStart: 601,
+        videoEnd: 612,
       },
       {
         id: "red-pizza",
@@ -704,7 +725,10 @@ export const gates: Record<1 | 2, GateContent> = {
             en: "Prepare to dodge the pizza pattern. Its impact zones can deal one-shot damage."
           }
         ],
-        severity: "important"
+        severity: "important",
+        videoId: "wyY55AEN63E",
+        videoStart: 613,
+        videoEnd: 621,
       },
       {
         id: "run-and-counter",
@@ -730,7 +754,10 @@ export const gates: Record<1 | 2, GateContent> = {
             en: "Reach Belgardin and perform the COOP COUNTER."
           }
         ],
-        severity: "normal"
+        severity: "normal",
+        videoId: "wyY55AEN63E",
+        videoStart: 622,
+        videoEnd: 630,
       },
       {
         id: "space-bar",
@@ -756,7 +783,10 @@ export const gates: Record<1 | 2, GateContent> = {
             en: "When he lands, jump to dodge the white pulse."
           }
         ],
-        severity: "normal"
+        severity: "normal",
+        videoId: "wyY55AEN63E",
+        videoStart: 630.5,
+        videoEnd: 639,
       },
       {
         id: "side-slash",
@@ -784,7 +814,10 @@ export const gates: Record<1 | 2, GateContent> = {
             en: "Stay on the opposite side of the fan-shaped attack to avoid it."
           }
         ],
-        severity: "normal"
+        severity: "normal",
+        videoId: "wyY55AEN63E",
+        videoStart: 640,
+        videoEnd: 646.5,
       },
       {
         id: "velganus-pizza",
@@ -810,7 +843,10 @@ export const gates: Record<1 | 2, GateContent> = {
             en: "Once the sequence ends, the entire group must move behind Belgardin."
           }
         ],
-        severity: "important"
+        severity: "important",
+        videoId: "wyY55AEN63E",
+        videoStart: 647,
+        videoEnd: 659,
       },
       {
         id: "imprison-and-grab",
@@ -836,7 +872,10 @@ export const gates: Record<1 | 2, GateContent> = {
             en: "If Belgardin moves before showing the pizza patterns, be aware that he will perform the grab from outside."
           }
         ],
-        severity: "normal"
+        severity: "normal",
+        videoId: "wyY55AEN63E",
+        videoStart: 659.5,
+        videoEnd: 678,
       },
       {
         id: "back-and-head",
@@ -862,7 +901,10 @@ export const gates: Record<1 | 2, GateContent> = {
             en: "Prepare to dodge the donut-shaped attack he performs at the end."
           }
         ],
-        severity: "normal"
+        severity: "normal",
+        videoId: "wyY55AEN63E",
+        videoStart: 679,
+        videoEnd: 690,
       },
       {
         id: "aeo-x5",
@@ -884,7 +926,10 @@ export const gates: Record<1 | 2, GateContent> = {
             en: "Be ready to dodge the corresponding pattern and stay alert throughout all 5 repetitions."
           }
         ],
-        severity: "normal"
+        severity: "normal",
+        videoId: "wyY55AEN63E",
+        videoStart: 691,
+        videoEnd: 703,
       },
       {
         id: "guard-and-dps",
@@ -915,6 +960,9 @@ export const gates: Record<1 | 2, GateContent> = {
           },
         ],
         severity: "normal",
+        videoId: "wyY55AEN63E",
+        videoStart: 704,
+        videoEnd: 716.5,
       },
       {
         id: "spacebar-and-counter",
@@ -947,6 +995,9 @@ export const gates: Record<1 | 2, GateContent> = {
           },
         ],
         severity: "normal",
+        videoId: "wyY55AEN63E",
+        videoStart: 717,
+        videoEnd: 725,
       },
       {
         id: "spacebar-and-holding-guard",
@@ -983,6 +1034,9 @@ export const gates: Record<1 | 2, GateContent> = {
           },
         ],
         severity: "normal",
+        videoId: "wyY55AEN63E",
+        videoStart: 726,
+        videoEnd: 750,
       },
       {
         id: "boomerang",
@@ -1013,6 +1067,9 @@ export const gates: Record<1 | 2, GateContent> = {
           },
         ],
         severity: "normal",
+        videoId: "wyY55AEN63E",
+        videoStart: 751,
+        videoEnd: 762,
       },
       {
         id: "back-step-pizza",
@@ -1039,6 +1096,9 @@ export const gates: Record<1 | 2, GateContent> = {
           },
         ],
         severity: "normal",
+        videoId: "wyY55AEN63E",
+        videoStart: 762,
+        videoEnd: 774,
       },
       {
         id: "teleport-grab",
@@ -1075,6 +1135,9 @@ export const gates: Record<1 | 2, GateContent> = {
           },
         ],
         severity: "wipe",
+        videoId: "wyY55AEN63E",
+        videoStart: 775,
+        videoEnd: 802,
       },
       {
         id: "x-attack",
@@ -1105,6 +1168,9 @@ export const gates: Record<1 | 2, GateContent> = {
           },
         ],
         severity: "normal",
+        videoId: "wyY55AEN63E",
+        videoStart: 803,
+        videoEnd: 810,
       },
       {
         id: "spacebar-and-medusa",
@@ -1145,6 +1211,9 @@ export const gates: Record<1 | 2, GateContent> = {
           },
         ],
         severity: "important",
+        videoId: "wyY55AEN63E",
+        videoStart: 811,
+        videoEnd: 828,
       },
       {
         id: "back-step-coop-counter",
@@ -1171,6 +1240,9 @@ export const gates: Record<1 | 2, GateContent> = {
           },
         ],
         severity: "important",
+        videoId: "wyY55AEN63E",
+        videoStart: 828.5,
+        videoEnd: 839,
       },
     ],
 
