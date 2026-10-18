@@ -56,7 +56,8 @@ a {
     text-decoration: none;
 }
 
-button, a {
+button,
+a {
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -65,13 +66,16 @@ button, a {
     width: 8px;
     height: 8px;
 }
+
 ::-webkit-scrollbar-track {
     background: var(--bg);
 }
+
 ::-webkit-scrollbar-thumb {
     background: rgba(180, 154, 255, 0.2);
     border-radius: 999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
     background: rgba(180, 154, 255, 0.45);
 }
@@ -182,8 +186,7 @@ button, a {
     right: 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     background: linear-gradient(180deg, rgba(7, 8, 14, 0.8) 0%, rgba(7, 8, 14, 0.35) 70%, transparent 100%);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+
 }
 
 .topbar-inner {
@@ -315,10 +318,13 @@ button, a {
 }
 
 @keyframes pulse-glow {
-    0%, 100% {
+
+    0%,
+    100% {
         opacity: 0.6;
         transform: scale(0.9);
     }
+
     50% {
         opacity: 1;
         transform: scale(1.2);
@@ -921,6 +927,7 @@ button, a {
     background: rgba(168, 85, 247, 0.12);
     color: #d8b4fe;
 }
+
 .share-chip:hover {
     background: rgba(168, 85, 247, 0.25);
     border-color: rgba(168, 85, 247, 0.6);
@@ -1002,6 +1009,7 @@ button, a {
     background: #f43f5e;
     box-shadow: 0 0 8px rgba(244, 63, 94, 0.8);
 }
+
 .legend-wipe {
     color: #ff9aa8;
 }
@@ -1010,6 +1018,7 @@ button, a {
     background: #f59e0b;
     box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
 }
+
 .legend-important {
     color: #fcd34d;
 }
@@ -1018,6 +1027,7 @@ button, a {
     background: #c084fc;
     box-shadow: 0 0 8px rgba(192, 132, 252, 0.8);
 }
+
 .legend-rumble {
     color: #d8b4fe;
 }
@@ -1536,6 +1546,20 @@ button, a {
     margin-top: 10px;
 }
 
+/* Two-card layout (e.g. Gate 2 without permanent debuff) */
+.overview-grid.two-cards,
+.overview-grid.no-debuff,
+.overview-grid:not(:has(.debuff-card)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.weakness-desc {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
 .overview-card {
     min-width: 0;
     padding: 26px;
@@ -1590,27 +1614,32 @@ button, a {
     border-color: rgba(250, 204, 21, 0.25);
     background: linear-gradient(160deg, rgba(250, 204, 21, 0.08) 0%, rgba(15, 17, 28, 0.6) 100%);
 }
+
 .weakness-card:hover {
     border-color: rgba(250, 204, 21, 0.55);
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), 0 0 35px rgba(250, 204, 21, 0.15);
 }
+
 .weakness-icon {
     color: #fde047;
     background: rgba(250, 204, 21, 0.16);
     border: 1px solid rgba(250, 204, 21, 0.35);
     box-shadow: 0 0 25px rgba(250, 204, 21, 0.2);
 }
+
 .weakness-badge {
     color: #fde047;
     background: rgba(250, 204, 21, 0.14);
     border: 1px solid rgba(250, 204, 21, 0.3);
 }
+
 .weakness-value-wrap {
     display: flex;
     align-items: baseline;
     gap: 12px;
     margin: 6px 0 14px;
 }
+
 .weakness-value {
     color: #fef08a;
     font-size: 1.9rem;
@@ -1618,6 +1647,7 @@ button, a {
     letter-spacing: -0.04em;
     text-shadow: 0 0 25px rgba(250, 204, 21, 0.4);
 }
+
 .set-tag {
     font-size: 0.72rem;
     font-weight: 800;
@@ -1633,21 +1663,25 @@ button, a {
     border-color: rgba(168, 85, 247, 0.25);
     background: linear-gradient(160deg, rgba(168, 85, 247, 0.08) 0%, rgba(15, 17, 28, 0.6) 100%);
 }
+
 .consumables-card:hover {
     border-color: rgba(168, 85, 247, 0.55);
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), 0 0 35px rgba(168, 85, 247, 0.18);
 }
+
 .consumables-icon {
     color: #d8b4fe;
     background: rgba(168, 85, 247, 0.16);
     border: 1px solid rgba(168, 85, 247, 0.35);
     box-shadow: 0 0 25px rgba(168, 85, 247, 0.2);
 }
+
 .consumables-badge {
     color: #d8b4fe;
     background: rgba(168, 85, 247, 0.14);
     border: 1px solid rgba(168, 85, 247, 0.3);
 }
+
 .consumables-tags-list {
     display: flex;
     flex-direction: column;
@@ -1656,6 +1690,7 @@ button, a {
     padding: 0;
     list-style: none;
 }
+
 .consumable-item-tag {
     display: flex;
     align-items: center;
@@ -1668,6 +1703,7 @@ button, a {
     font-weight: 700;
     color: #ede9f6;
 }
+
 .consumable-dot {
     width: 7px;
     height: 7px;
@@ -1675,6 +1711,7 @@ button, a {
     background: #c084fc;
     box-shadow: 0 0 8px #c084fc;
 }
+
 .consumables-subtext {
     margin-top: auto;
     font-size: 0.82rem;
@@ -1687,46 +1724,55 @@ button, a {
     border-color: rgba(244, 63, 94, 0.3);
     background: linear-gradient(160deg, rgba(244, 63, 94, 0.1) 0%, rgba(15, 17, 28, 0.6) 100%);
 }
+
 .debuff-card:hover {
     border-color: rgba(244, 63, 94, 0.6);
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), 0 0 35px rgba(244, 63, 94, 0.2);
 }
+
 .debuff-icon {
     color: #fb7185;
     background: rgba(244, 63, 94, 0.16);
     border: 1px solid rgba(244, 63, 94, 0.35);
     box-shadow: 0 0 25px rgba(244, 63, 94, 0.2);
 }
+
 .debuff-badge {
     color: #fb7185;
     background: rgba(244, 63, 94, 0.14);
     border: 1px solid rgba(244, 63, 94, 0.3);
 }
+
 .debuff-desc {
     color: #cbd5e1;
     font-size: 0.88rem;
     line-height: 1.6;
     margin: 0 0 16px;
 }
+
 .debuff-gauges-container {
     display: flex;
     flex-direction: column;
     gap: 12px;
     margin-top: auto;
 }
+
 .debuff-limit-gauge {
     padding: 12px 14px;
     border-radius: 12px;
     border: 1px solid;
 }
+
 .gauge-nightmare {
     background: rgba(244, 63, 94, 0.08);
     border-color: rgba(244, 63, 94, 0.3);
 }
+
 .gauge-normal {
     background: rgba(245, 158, 11, 0.08);
     border-color: rgba(245, 158, 11, 0.3);
 }
+
 .gauge-label-row {
     display: flex;
     align-items: center;
@@ -1735,42 +1781,52 @@ button, a {
     font-size: 0.8rem;
     font-weight: 800;
 }
+
 .gauge-nightmare .gauge-title {
     color: #fda4af;
 }
+
 .gauge-normal .gauge-title {
     color: #fde68a;
 }
+
 .gauge-max {
     font-size: 0.72rem;
     color: var(--muted);
 }
+
 .gauge-pips-row {
     display: flex;
     gap: 5px;
     margin-bottom: 8px;
 }
+
 .gauge-pip {
     flex: 1;
     height: 6px;
     border-radius: 3px;
 }
+
 .pip-nightmare {
     background: #f43f5e;
     box-shadow: 0 0 6px rgba(244, 63, 94, 0.6);
 }
+
 .pip-normal {
     background: #f59e0b;
     box-shadow: 0 0 6px rgba(245, 158, 11, 0.6);
 }
+
 .gauge-warning-text {
     display: block;
     font-size: 0.76rem;
     font-weight: 700;
 }
+
 .gauge-nightmare .gauge-warning-text {
     color: #fecdd3;
 }
+
 .gauge-normal .gauge-warning-text {
     color: #fef08a;
 }
@@ -1802,6 +1858,7 @@ button, a {
     border-color: rgba(244, 63, 94, 0.35);
     background: linear-gradient(155deg, rgba(244, 63, 94, 0.05) 0%, rgba(14, 16, 26, 0.85) 100%);
 }
+
 .guide-card-wipe:hover {
     border-color: rgba(244, 63, 94, 0.6);
     box-shadow: 0 10px 30px rgba(244, 63, 94, 0.15);
@@ -1811,6 +1868,7 @@ button, a {
     border-color: rgba(245, 158, 11, 0.35);
     background: linear-gradient(155deg, rgba(245, 158, 11, 0.05) 0%, rgba(14, 16, 26, 0.85) 100%);
 }
+
 .guide-card-important:hover {
     border-color: rgba(245, 158, 11, 0.6);
     box-shadow: 0 10px 30px rgba(245, 158, 11, 0.15);
@@ -1831,6 +1889,7 @@ button, a {
 .guide-card-summary::-webkit-details-marker {
     display: none;
 }
+
 .guide-card-summary::marker {
     content: "";
 }
@@ -2173,6 +2232,7 @@ button, a {
 .tip-item {
     margin-bottom: 6px;
 }
+
 .tip-item:last-child {
     margin-bottom: 0;
 }
@@ -2264,9 +2324,12 @@ button, a {
 }
 
 @keyframes replayPulse {
-    0%, 100% {
+
+    0%,
+    100% {
         box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
     }
+
     50% {
         box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
     }
@@ -2382,7 +2445,7 @@ button, a {
     position: absolute;
     inset: 0;
     background-image: linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+        linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
     background-size: 30px 30px;
     pointer-events: none;
 }
@@ -2655,13 +2718,16 @@ button, a {
     .overview-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
     .debuff-card {
         grid-column: 1 / -1;
     }
+
     .hp-timeline-nodes {
         grid-template-columns: repeat(3, 1fr);
         row-gap: 24px;
     }
+
     .hp-timeline-bar {
         display: none;
     }
@@ -2672,17 +2738,21 @@ button, a {
         grid-template-columns: 1fr;
         gap: 24px;
     }
+
     .guide-sidebar {
         position: static;
     }
+
     .sidebar-nav {
         flex-direction: row;
         flex-wrap: wrap;
         gap: 6px;
     }
+
     .sidebar-stats-card {
         display: none;
     }
+
     .sidebar-nav-link {
         padding: 7px 12px;
     }
@@ -2692,43 +2762,58 @@ button, a {
     .container {
         width: min(100% - 28px, 1180px);
     }
+
     .hero {
         min-height: 720px;
     }
+
     .hero-content {
         padding: 120px 0 48px;
     }
+
     .gate-grid {
         grid-template-columns: 1fr;
     }
+
     .info-strip {
         grid-template-columns: 1fr;
     }
+
     .section {
         padding: 48px 0;
     }
-    .overview-grid {
+
+    .overview-grid,
+    .overview-grid.two-cards,
+    .overview-grid.no-debuff {
         grid-template-columns: 1fr;
     }
+
     .debuff-card {
         grid-column: auto;
     }
+
     .hp-timeline-nodes {
         grid-template-columns: repeat(2, 1fr);
         gap: 16px;
     }
+
     .gate-hero-container {
         min-height: 400px;
     }
+
     .gate-hero-inner {
         padding: 90px 0 32px;
     }
+
     .gate-pagination-cards {
         grid-template-columns: 1fr;
     }
+
     .share-chip {
         margin-left: 0;
     }
+
     .scroll-to-top-fab {
         bottom: 20px;
         right: 20px;
@@ -2738,7 +2823,10 @@ button, a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    *,
+    *::before,
+    *::after {
         scroll-behavior: auto !important;
         transition: none !important;
         animation: none !important;
@@ -2749,6 +2837,7 @@ button, a {
     from {
         opacity: 0;
     }
+
     to {
         opacity: 1;
     }

@@ -31,7 +31,7 @@ type GateOverviewInfo = {
       en: string[];
     };
   };
-  debuff: {
+  debuff?: {
     title: LocalizedText;
     description: LocalizedText;
     nightmare: LocalizedText;
@@ -212,8 +212,8 @@ export const gates: Record<1 | 2, GateContent> = {
         ],
         tips: [
           {
-            es: "¡Importante! Si los fantasmas llegan hasta Belgardin, explotarán y causarán mucho daño. Evita que lo alcancen.",
-            en: "Important! If the ghosts reach Belgardin, they will explode and deal heavy damage. Prevent them from reaching the boss.",
+            es: "Si los fantasmas llegan hasta Belgardin, explotarán y causarán mucho daño. Evita que lo alcancen.",
+            en: "If the ghosts reach Belgardin, they will explode and deal heavy damage. Prevent them from reaching the boss.",
           },
         ],
         severity: "important",
@@ -239,8 +239,8 @@ export const gates: Record<1 | 2, GateContent> = {
         },
         instructions: [
           {
-            es: "Tras la cinemática, presta atención a los charcos que aparecen y prepárate para realizar Guard al jefe.",
-            en: "After the cinematic, watch for the appearing puddles and prepare to Guard the boss.",
+            es: "Tras la cinemática, presta atención a los charcos que aparecen y prepárate para realizar JUST GUARD al jefe.",
+            en: "After the cinematic, watch for the appearing puddles and prepare to JUST GUARD the boss.",
           },
           {
             es: "Evita los charcos y la línea de ataque. Ambos ignoran la inmunidad al empuje y aplican un debuff permanente.",
@@ -492,12 +492,12 @@ export const gates: Record<1 | 2, GateContent> = {
         },
         summary: {
           es: "Aparecerá un humo negro debajo de Belgardin. Debemos mirar hacia fuera para evitar que nos aplique STUN. Después, esquiva los otros clones.",
-          en: "Dark smoke will appear beneath Belgardin. Look away from him to avoid being STUNNED. Then dodge the other clones."
+          en: "Dark smoke will appear below Belgardin. Look away from him to avoid being STUNNED. Then dodge the other clones."
         },
         instructions: [
           {
             es: "Cuando aparezca el humo negro debajo de Belgardin, mira hacia fuera para evitar el STUN.",
-            en: "When dark smoke appears beneath Belgardin, look away from him to avoid the STUN."
+            en: "When dark smoke appears below Belgardin, look away from him to avoid the STUN."
           },
           {
             es: "Después, esquiva los ataques de los demás clones.",
@@ -517,12 +517,12 @@ export const gates: Record<1 | 2, GateContent> = {
         },
         summary: {
           es: "Aparecerá un triángulo morado debajo de Belgardin que indicará el safe spot a cada jugador, uno por uno. Primero explota la zona señalada y después se convierte en el lugar seguro. En el último safe spot, Belgardin dispara un láser después de la explosión, salvo que se gire hacia ese último safe spot: en ese caso, el láser se dispara primero y después explota la zona.",
-          en: "A purple triangle will appear beneath Belgardin, indicating the safe spot for each player one by one. The marked area explodes first and then becomes the safe spot. At the final safe spot, Belgardin fires a laser after the explosion, unless he turns toward that last safe spot. In that case, the laser fires first and the area explodes afterward."
+          en: "A purple triangle will appear below Belgardin, indicating the safe spot for each player one by one. The marked area explodes first and then becomes the safe spot. At the final safe spot, Belgardin fires a laser after the explosion, unless he turns toward that last safe spot. In that case, the laser fires first and the area explodes afterward."
         },
         instructions: [
           {
             es: "Presta atención al triángulo morado debajo de Belgardin para identificar tu safe spot.",
-            en: "Pay attention to the purple triangle beneath Belgardin to identify your safe spot."
+            en: "Pay attention to the purple triangle below Belgardin to identify your safe spot."
           },
           {
             es: "Espera a que la zona señalada explote antes de entrar en ella.",
@@ -552,12 +552,12 @@ export const gates: Record<1 | 2, GateContent> = {
         },
         summary: {
           es: "Belgardin crea un triángulo a sus pies. El ataque golpea primero por fuera y después por dentro.",
-          en: "Belgardin creates a triangle beneath his feet. The attack hits the outside first and then the inside.",
+          en: "Belgardin creates a triangle below his feet. The attack hits the outside first and then the inside.",
         },
         instructions: [
           {
             es: "Cuando aparezca el triángulo bajo Belgardin, quédate dentro.",
-            en: "When the triangle appears beneath Belgardin, stay inside.",
+            en: "When the triangle appears below Belgardin, stay inside.",
           },
           {
             es: "El ataque golpeará primero la zona exterior del triángulo.",
@@ -1180,12 +1180,12 @@ export const gates: Record<1 | 2, GateContent> = {
         },
         summary: {
           es: "Belgardin se mueve con un charco bajo sus pies y un halo a su espalda. Aléjate y utiliza SPACE BAR al ver el pulso blanco. Después, observa el tamaño del halo para saber hacia dónde mirar.",
-          en: "Belgardin moves with a puddle beneath his feet and a halo behind his back. Move away and use SPACE BAR when you see the white pulse. Then, watch the halo's size to determine which direction to face.",
+          en: "Belgardin moves with a puddle below his feet and a halo behind his back. Move away and use SPACE BAR when you see the white pulse. Then, watch the halo's size to determine which direction to face.",
         },
         instructions: [
           {
             es: "Cuando Belgardin empiece a moverse con un charco bajo sus pies y un halo a su espalda, aléjate.",
-            en: "When Belgardin starts moving with a puddle beneath his feet and a halo behind his back, move away.",
+            en: "When Belgardin starts moving with a puddle below his feet and a halo behind his back, move away.",
           },
           {
             es: "Utiliza SPACE BAR cuando veas el pulso blanco.",
@@ -1329,10 +1329,178 @@ export const gates: Record<1 | 2, GateContent> = {
       en: "Second gate guide. Add its independent content here.",
     },
 
+    overviewInfo: {
+      weakness: {
+        title: {
+          es: "DEBILIDAD ELEMENTAL",
+          en: "ELEMENTAL WEAKNESS",
+        },
+        value: {
+          es: "Luz",
+          en: "Holy",
+        },
+        description: {
+          es: "Lleva el set LoS (Light of Salvation).",
+          en: "Bring the LoS (Light of Salvation) card set.",
+        },
+      },
+      consumables: {
+        title: {
+          es: "CONSUMIBLES",
+          en: "BATTLE ITEMS",
+        },
+        items: {
+          es: [
+            "Atropina",
+            "Bombas oscuras",
+            "Objeto de Serca/Belgardin",
+          ],
+          en: [
+            "Atropine",
+            "Dark Grenades",
+            "Serca/Belgardin item",
+          ],
+        },
+      },
+    },
+
     sections,
 
-    mechanics: [],
+    mechanics: [
+      {
+        id: "g2-dps-check-320",
+        hpBar: 320,
+        title: {
+          es: "DPS Check + DR Mobs",
+          en: "DPS Check + Mobs DR",
+        },
+        summary: {
+          es: "Phetus exige un STAGGER mientras el grupo esquiva una pizza. Después, cuatro jefes enlazados a Phetus reciben reducción de daño (DR) de sus propios mobs. Algunos jugadores quedarán enlazados a un jefe y deberán salir de la zona indicada a tiempo o quedarán stuneados durante 5 segundos.",
+          en: "Phetus requires a STAGGER while the group dodges a pizza. Afterwards, four bosses linked to Phetus receive damage reduction (DR) from their own mobs. Some players will be linked to a boss and must leave the marked area in time or be stunned for 5 seconds.",
+        },
+        instructions: [
+          {
+            es: "Realiza el STAGGER a Phetus mientras esquivas la pizza.",
+            en: "Stagger Phetus while dodging the pizza.",
+          },
+          {
+            es: "Phetus estará enlazado a cuatro jefes, cada uno conectado a otros cuatro mobs que le proporcionan reducción de daño (DR). Elimina primero los mobs y después a los jefes para completar el DPS Check.",
+            en: "Phetus will be linked to four bosses, each connected to four additional mobs that provide damage reduction (DR). Kill the mobs first, then the bosses, to complete the DPS check.",
+          },
+          {
+            es: "Algunos jugadores tendrán un enlace con un jefe y deberán salir de la zona indicada antes de que termine el tiempo. Si no lo hacen, quedarán stuneados durante 5 segundos.",
+            en: "Some players will be linked to a boss and must leave the marked area before time runs out. Otherwise, they will be stunned for 5 seconds.",
+          },
+          {
+            es: "Estrategia: matad solo dos de los cuatro jefes para reducir las acumulaciones de DR y así completar el DPS Check sin perder tanto tiempo.",
+            en: "Strategy: kill only two of the four bosses to reduce the DR stacks and complete the DPS check without wasting as much time.",
+          },
+        ],
+        severity: "wipe",
+        videoId: "8tSIChVEYwg",
+        videoStart: 196,
+      },
+      {
+        id: "g2-red-zone-dps-check-280",
+        hpBar: 280,
+        title: {
+          es: "RED ZONE DPS Check",
+          en: "RED ZONE DPS Check",
+        },
+        summary: {
+          es: "El objetivo es superar el DPS Check de Phetus para generar una zona segura frente a los láseres. Durante la mecánica, Phetus repetirá tres veces la secuencia de JUST GUARD seguida de COUNTER.",
+          en: "The goal is to pass Phetus's DPS check to create a safe zone against the lasers. During the mechanic, Phetus will repeat the JUST GUARD followed by COUNTER sequence three times.",
+        },
+        instructions: [
+          {
+            es: "Phetus realizará un JUST GUARD y luego un COUNTER tres veces. Si haces el COUNTER se termina la mecánica y golpearán unos láseres.",
+            en: "Phetus will perform a JUST GUARD and then a COUNTER three times. If you do the COUNTER, the mechanic will end and lasers will strike.",
+          },
+          {
+            es: "Tendrás que hacer suficiente DPS a Phetus para conseguir una zona segura frente a los láseres.",
+            en: "You will have to deal enough DPS to Phetus to obtain a safe zone against the lasers.",
+          },
+        ],
+        tips: [
+          {
+            es: "Podéis saltaros esta mecánica utilizando el hiperdespertar del support junto con una gran cantidad de escudo. Usad el hiperdespertar justo al realizar el primer JUST GUARD. Esta es la mejor estrategia para conseguir dos rumbles.",
+            en: "You can skip this mechanic by using the support's hyper awakening skill together with a large amount of shielding. Use the support's hyper awakening skill as soon as you perform the first JUST GUARD. This is the best strategy for getting two rumbles.",
+          },
+        ],
+        severity: "wipe",
+        videoId: "8tSIChVEYwg",
+        videoStart: 352,
+      },
+      {
+        id: "g2-stagger-200",
+        hpBar: 200,
+        title: {
+          es: "STAGGER",
+          en: "STAGGER",
+        },
+        summary: {
+          es: "La cámara se alejará y tendrás que hacer STAGGER a Phetus mientras esquivas tres patrones diferentes: GRAB, GREEN LINES y BEAM.",
+          en: "The camera will zoom out, and you must STAGGER Phetus while dodging three different patterns: GRAB, GREEN LINES, and BEAM.",
+        },
+        instructions: [
+          {
+            es: "GRAB — Phetus hará brillar una de sus manos, a la izquierda o a la derecha. Ese será el lado en el que realizará el GRAB, así que esquívalo.",
+            en: "GRAB — One of Phetus's hands will glow, either on the left or right. He will perform the GRAB on that side, so dodge it.",
+          },
+          {
+            es: "GREEN LINES — Aparecerán líneas verdes en el centro de la pantalla. Esquiva las líneas mientras continúas haciendo STAGGER a Phetus.",
+            en: "GREEN LINES — Green lines will appear in the center of the screen. Dodge them while continuing to STAGGER Phetus.",
+          },
+          {
+            es: "BEAM — Aparecerán láseres desde el fondo de la plataforma. Esquiva los láseres mientras continúas con el STAGGER. Si te dan, reduce el STAGGER.",
+            en: "BEAM — Lasers will emerge from the back of the platform. Dodge the beams while continuing to STAGGER Phetus. If you get hit, it reduces your STAGGER.",
+          },
+        ],
+        severity: "wipe",
+        videoId: "8tSIChVEYwg",
+        videoStart: 557,
+      },
+      {
+        id: "g2-landing-stagger-100",
+        hpBar: 100,
+        title: {
+          es: "LANDING STAGGER",
+          en: "LANDING STAGGER",
+        },
+        summary: {
+          es: "Phetus se teletransportará a un extremo de la plataforma y comenzará a generar charcos que tendrás que esquivar. Después aparecerá un charco grande que te permitirá elevarte en el aire para realizar el STAGGER.",
+          en: "Phetus will teleport to one side of the platform and begin spawning puddles that you must dodge. Afterwards, a large puddle will appear, allowing you to launch yourself into the air and perform the STAGGER.",
+        },
+        instructions: [
+          {
+            es: "Esquiva los charcos que aparecen mientras Phetus permanece en un extremo de la plataforma.",
+            en: "Dodge the puddles that appear while Phetus remains at one side of the platform.",
+          },
+          {
+            es: "Cuando aparezca el charco grande, entra en él para elevarte en el aire y comenzar la secuencia del STAGGER.",
+            en: "When the large puddle appears, enter it to launch yourself into the air and begin the STAGGER sequence.",
+          },
+          {
+            es: "La secuencia funciona como el tirachinas de Kazeros. Cuando el primer círculo se vuelva rojo, pulsa y mantén el botón del ratón para cargar el lanzamiento.",
+            en: "The sequence works like Kazeros's slingshot. When the first circle turns red, click and hold the mouse button to charge the launch.",
+          },
+          {
+            es: "Después, apunta en la dirección contraria a Phetus y lánzate hacia él. Cuando el segundo círculo se vuelva rojo, realiza el lanzamiento para completar el STAGGER.",
+            en: "Next, aim in the opposite direction from Phetus and launch yourself towards him. When the second circle turns red, release the launch to complete the STAGGER.",
+          },
+          {
+            es: "Tendrás dos oportunidades para completar el STAGGER. Si no lo consigues dentro de esos dos intentos, será wipe.",
+            en: "You have two attempts to complete the STAGGER. If you fail within those two attempts, it results in a wipe.",
+          },
+        ],
+        severity: "wipe",
+        videoId: "8tSIChVEYwg",
+        videoStart: 616,
+      },
+    ],
+
     patterns: [],
+
     rumble: [],
 
     cheatsheet: {

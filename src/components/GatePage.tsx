@@ -66,15 +66,15 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
       home: "ALL GATES",
       searchPlaceholder: "Search mechanic or pattern (e.g. medusa, pizza, stagger, 190, counter...)",
       filterAll: "All",
-      filterWipe: "Wipe Risk",
+      filterWipe: "Wipe risk",
       filterImportant: "Important",
       filterNormal: "Normal",
-      expandAll: "Expand All",
-      collapseAll: "Collapse All",
+      expandAll: "Expand all",
+      collapseAll: "Collapse all",
       clearSearch: "Clear",
       noResults: "No mechanics or patterns found matching your search.",
       resetFilters: "Reset filters",
-      copyGuideLink: "Share Guide",
+      copyGuideLink: "Share guide",
       copiedToast: "Link copied to clipboard!",
       jumpTo: "Jump to section",
       bossTitle: "BELGARDIN",
@@ -576,8 +576,11 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
                   {/* OVERVIEW SECTION */}
                   {section.id === "overview" && (
                     <>
-                      {gateNumber === 1 && "overviewInfo" in gate && gate.overviewInfo && (
-                        <div className="overview-grid">
+                      {"overviewInfo" in gate && gate.overviewInfo && (
+                        <div
+                          className={`overview-grid ${gate.overviewInfo.debuff ? "has-debuff" : "two-cards no-debuff"
+                            }`}
+                        >
                           {/* Weakness Card */}
                           <article className="overview-card weakness-card">
                             <div className="overview-card-header">
@@ -595,7 +598,7 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
                               </strong>
                               <span className="set-tag">LoS 18 / 30</span>
                             </div>
-                            <p>{gate.overviewInfo.weakness.description[lang]}</p>
+                            <p className="weakness-desc">{gate.overviewInfo.weakness.description[lang]}</p>
                           </article>
 
                           {/* Consumables Card */}
@@ -625,50 +628,52 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
                           </article>
 
                           {/* Debuff Card */}
-                          <article className="overview-card debuff-card">
-                            <div className="overview-card-header">
-                              <div className="overview-card-icon debuff-icon">
-                                <AlertTriangle size={24} />
-                              </div>
-                              <span className="card-badge debuff-badge">
-                                {isEn ? "LETHAL" : "LETAL"}
-                              </span>
-                            </div>
-                            <h3>{gate.overviewInfo.debuff.title[lang]}</h3>
-                            <p className="debuff-desc">{gate.overviewInfo.debuff.description[lang]}</p>
-
-                            <div className="debuff-gauges-container">
-                              <div className="debuff-limit-gauge gauge-nightmare">
-                                <div className="gauge-label-row">
-                                  <span className="gauge-title">{isEn ? "Nightmare Mode" : "Modo Pesadilla"}</span>
-                                  <span className="gauge-max">6 {isEn ? "stacks max" : "cargas máx"}</span>
+                          {gate.overviewInfo.debuff && (
+                            <article className="overview-card debuff-card">
+                              <div className="overview-card-header">
+                                <div className="overview-card-icon debuff-icon">
+                                  <AlertTriangle size={24} />
                                 </div>
-                                <div className="gauge-pips-row">
-                                  {[1, 2, 3, 4, 5, 6].map((pip) => (
-                                    <span key={pip} className="gauge-pip pip-nightmare" />
-                                  ))}
-                                </div>
-                                <span className="gauge-warning-text">
-                                  {gate.overviewInfo.debuff.nightmare[lang]}
+                                <span className="card-badge debuff-badge">
+                                  {isEn ? "LETHAL" : "LETAL"}
                                 </span>
                               </div>
+                              <h3>{gate.overviewInfo.debuff.title[lang]}</h3>
+                              <p className="debuff-desc">{gate.overviewInfo.debuff.description[lang]}</p>
 
-                              <div className="debuff-limit-gauge gauge-normal">
-                                <div className="gauge-label-row">
-                                  <span className="gauge-title">{isEn ? "Normal & Hard" : "Normal y Difícil"}</span>
-                                  <span className="gauge-max">10 {isEn ? "stacks max" : "cargas máx"}</span>
+                              <div className="debuff-gauges-container">
+                                <div className="debuff-limit-gauge gauge-nightmare">
+                                  <div className="gauge-label-row">
+                                    <span className="gauge-title">{isEn ? "Nightmare Mode" : "Modo Pesadilla"}</span>
+                                    <span className="gauge-max">6 {isEn ? "stacks max" : "cargas máx"}</span>
+                                  </div>
+                                  <div className="gauge-pips-row">
+                                    {[1, 2, 3, 4, 5, 6].map((pip) => (
+                                      <span key={pip} className="gauge-pip pip-nightmare" />
+                                    ))}
+                                  </div>
+                                  <span className="gauge-warning-text">
+                                    {gate.overviewInfo.debuff.nightmare[lang]}
+                                  </span>
                                 </div>
-                                <div className="gauge-pips-row">
-                                  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((pip) => (
-                                    <span key={pip} className="gauge-pip pip-normal" />
-                                  ))}
+
+                                <div className="debuff-limit-gauge gauge-normal">
+                                  <div className="gauge-label-row">
+                                    <span className="gauge-title">{isEn ? "Normal & Hard" : "Normal y Difícil"}</span>
+                                    <span className="gauge-max">10 {isEn ? "stacks max" : "cargas máx"}</span>
+                                  </div>
+                                  <div className="gauge-pips-row">
+                                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((pip) => (
+                                      <span key={pip} className="gauge-pip pip-normal" />
+                                    ))}
+                                  </div>
+                                  <span className="gauge-warning-text">
+                                    {gate.overviewInfo.debuff.normalHard[lang]}
+                                  </span>
                                 </div>
-                                <span className="gauge-warning-text">
-                                  {gate.overviewInfo.debuff.normalHard[lang]}
-                                </span>
                               </div>
-                            </div>
-                          </article>
+                            </article>
+                          )}
                         </div>
                       )}
                     </>
