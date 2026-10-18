@@ -27,8 +27,8 @@ export default function Cheatsheet({ image, alt, language }: CheatsheetProps) {
         </h3>
         <p className="blueprint-desc">
           {isEn
-            ? "A comprehensive one-page visual cheat sheet for this gate is being compiled. It will feature all HP bar timestamps with major mechanics and important calls for quick second-monitor reference during the raid."
-            : "Estamos preparando la hoja visual de resumen en una sola página para esta puerta. Incluirá las marcas de barras de vida con las mecánicas y otras referencias visuales para consultarla cómodamente durante la raid en un segundo monitor."}
+            ? "Soon: A comprehensive one-page visual cheat sheet for this gate. It will feature all HP bar timestamps with major mechanics and important calls for quick second-monitor reference during the raid."
+            : "Próximamente: la hoja visual de resumen en una sola página para esta puerta. Incluirá las marcas de barras de vida con las mecánicas y otras referencias visuales para consultarla cómodamente durante la raid en un segundo monitor."}
         </p>
         <div className="blueprint-tip">
           <FileText size={14} />
