@@ -187,12 +187,12 @@ export const gates: Record<1 | 2, GateContent> = {
         },
         items: {
           es: [
-            "Atropina",
+            "Atropina / Poción de despertar",
             "Bombas oscuras",
             "Objeto de Serca/Belgardin",
           ],
           en: [
-            "Atropine",
+            "Atropine / Stimulant",
             "Dark Grenades",
             "Serca/Belgardin item",
           ],
@@ -595,8 +595,8 @@ export const gates: Record<1 | 2, GateContent> = {
           en: "TRIANGLE CORNER",
         },
         summary: {
-          es: "Belgardin crea un triángulo a sus pies. El ataque golpea primero por fuera y después por dentro.",
-          en: "Belgardin creates a triangle below his feet. The attack hits the outside first and then the inside.",
+          es: "Belgardin crea un triángulo debajo de él. El ataque golpea primero por fuera y después por dentro.",
+          en: "Belgardin creates a triangle below him. The attack hits the outside first and then the inside.",
         },
         instructions: [
           {
@@ -1395,12 +1395,12 @@ export const gates: Record<1 | 2, GateContent> = {
         },
         items: {
           es: [
-            "Atropina",
+            "Atropina / Poción de despertar",
             "Bombas oscuras",
             "Objeto de Serca/Belgardin",
           ],
           en: [
-            "Atropine",
+            "Atropine / Stimulant",
             "Dark Grenades",
             "Serca/Belgardin item",
           ],
@@ -1584,7 +1584,70 @@ export const gates: Record<1 | 2, GateContent> = {
       },
     ],
 
-    specialPatterns: [],
+    specialPatterns: [
+      {
+        id: "g2-three-grabs-special-pattern",
+        title: {
+          es: "3 GRABS",
+          en: "3 GRABS",
+        },
+        summary: {
+          es: "La cámara se alejará y Phetus intentará realizar tres agarres. Alternará entre dos variantes, identificables por el brillo que realiza antes de atacar.",
+          en: "The camera will zoom out, and Phetus will attempt three grabs. He will alternate between two variants, identifiable by the glow before each attack.",
+        },
+        instructions: [
+          {
+            es: "GRAB lateral — Phetus hará brillar uno de sus lados para indicar dónde agarrará. Este ataque cubre una zona amplia, así que aléjate del lado señalado.",
+            en: "Side GRAB — Phetus will glow on one side to indicate where he will grab. This attack covers a wide area, so move away from the indicated side.",
+          },
+          {
+            es: "GRAB a ambos lados — Phetus hará brillar ambos lados antes de agarrar. Esta variante cubre una zona más pequeña.",
+            en: "Both-sides GRAB — Phetus will glow on both sides before grabbing. This variant covers a smaller area.",
+          },
+          {
+            es: "Cuidado con los bordes — Después del segundo agarre, los bordes de la plataforma se destruirán. No te quedes cerca de ellos.",
+            en: "Watch the edges — After the second grab, the platform edges will be destroyed. Do not stay near them.",
+          },
+        ],
+        tips: [
+          {
+            es: "Quédate en el frente o en la espalda para poder desplazarte rápidamente hacia un lado o alejarte según la variante del agarre.",
+            en: "Stay in front or in back to quickly move to either side or retreat depending on the grab variant.",
+          },
+        ],
+        severity: "important",
+        videoId: "8tSIChVEYwg",
+        videoStart: 469,
+      },
+      {
+        id: "g2-cone-green-flames-special-pattern",
+        title: {
+          es: "CONO + LLAMAS VERDES",
+          en: "CONE + GREEN FLAMES",
+        },
+        summary: {
+          es: "La cámara se alejará y aparecerán llamas verdes por la plataforma que infligen mucho daño. Al mismo tiempo, Phetus apuntará con un cono a un jugador e intentará empujarlo fuera de la plataforma. Repetirá el ataque tres veces.",
+          en: "The camera will zoom out, and green flames will appear across the platform, dealing heavy damage. At the same time, Phetus will target a player with a cone-shaped attack and attempt to knock them off the platform. He will repeat the attack three times.",
+        },
+        instructions: [
+          {
+            es: "Esquiva las llamas verdes que aparecen por la plataforma, ya que infligen mucho daño.",
+            en: "Dodge the green flames that appear across the platform, as they deal heavy damage.",
+          },
+          {
+            es: "Phetus apuntará con un cono a un jugador. El objetivo debe evitar que el ataque lo empuje fuera de la plataforma.",
+            en: "Phetus will aim a cone-shaped attack at one player. The target must avoid being knocked off the platform.",
+          },
+          {
+            es: "El ataque de cono se repetirá tres veces. Mantente atento a quién está siendo objetivo en cada ocasión.",
+            en: "The cone attack will repeat three times. Keep track of who is being targeted each time.",
+          },
+        ],
+        severity: "important",
+        videoId: "8tSIChVEYwg",
+        videoStart: 538,
+      },
+    ],
 
     patterns: [],
 

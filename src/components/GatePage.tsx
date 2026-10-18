@@ -24,8 +24,6 @@ import {
   Check,
   ChevronUp,
   Sparkles,
-  Shield,
-  Zap,
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -283,19 +281,15 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
           {/* Badges strip */}
           <div className="hero-meta-strip">
             <span className="meta-badge meta-eyebrow">
-              <Sparkles size={12} className="meta-badge-icon" />
               {labels.subtitle} · 0{gateNumber}
             </span>
             <span className="meta-badge meta-type">
-              <Shield size={12} className="meta-badge-icon" />
               {labels.playersBadge}
             </span>
             <span className="meta-badge meta-weakness">
-              <Sun size={12} className="meta-badge-icon text-amber-400" />
               {labels.weaknessBadge}
             </span>
             <span className="meta-badge meta-diff">
-              <Zap size={12} className="meta-badge-icon text-violet-400" />
               {labels.diffBadge}
             </span>
           </div>

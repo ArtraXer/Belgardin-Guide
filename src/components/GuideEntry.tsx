@@ -108,6 +108,7 @@ export default function GuideEntry({
       "WIPE",
       "STUN",
       "MEDUSA",
+      "GRAB",
     ];
 
     const regex = new RegExp(`\\b(${terms.join("|")})\\b`, "gi");
