@@ -79,7 +79,7 @@ export default function HomePage() {
                 <div className="gate-card-overlay" />
                 <div className="gate-card-content">
                   <div className="gate-card-header">
-                    <span className="gate-number">GATE 01</span>
+                    <span className="gate-number">{en ? "GATE 01" : "PUERTA 01"}</span>
                   </div>
                   <h3>Belgardin</h3>
                   <p>
@@ -103,7 +103,7 @@ export default function HomePage() {
                 <div className="gate-card-overlay" />
                 <div className="gate-card-content">
                   <div className="gate-card-header">
-                    <span className="gate-number">GATE 02</span>
+                    <span className="gate-number">{en ? "GATE 02" : "PUERTA 02"}</span>
                   </div>
                   <h3>Phetus an Kragma</h3>
                   <p>
