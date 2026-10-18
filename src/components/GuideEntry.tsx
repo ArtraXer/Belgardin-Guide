@@ -16,6 +16,7 @@ import {
   Play,
   Swords,
   Flame,
+  Sparkles,
 } from "lucide-react";
 import type { GuideEntryData } from "@/content/gates";
 import YouTubeClipPlayer from "@/components/YouTubeClipPlayer";
@@ -23,7 +24,7 @@ import YouTubeClipPlayer from "@/components/YouTubeClipPlayer";
 type GuideEntryProps = {
   entry: GuideEntryData;
   language: "es" | "en";
-  type: "mechanic" | "pattern" | "rumble";
+  type?: "mechanic" | "pattern" | "rumble" | "special-pattern";
   isOpen?: boolean;
   onToggle?: (open: boolean) => void;
 };
@@ -58,13 +59,17 @@ export default function GuideEntry({
   const kindLabel =
     type === "mechanic"
       ? isEn
-        ? "MECÁNICA"
+        ? "MECHANIC"
         : "MECÁNICA"
       : type === "rumble"
         ? "RUMBLE"
-        : isEn
-          ? "PATRÓN"
-          : "PATRÓN";
+        : type === "special-pattern"
+          ? isEn
+            ? "SPECIAL PATTERN"
+            : "PATRÓN ESPECIAL"
+          : isEn
+            ? "PATTERN"
+            : "PATRÓN";
 
   const copyDirectLink = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -90,7 +95,9 @@ export default function GuideEntry({
   const highlightTacticalTerms = (instructionText: string) => {
     const terms = [
       "JUST GUARD",
+      "JUST GUARDS",
       "COUNTER",
+      "COUNTERS",
       "COOP COUNTER",
       "STAGGER",
       "SPACE BAR",
@@ -157,6 +164,8 @@ export default function GuideEntry({
               <span className="guide-kind-tag">
                 {type === "rumble" ? (
                   <Flame size={11} className="mr-1 inline text-orange-400" />
+                ) : type === "special-pattern" ? (
+                  <Sparkles size={11} className="mr-1 inline text-amber-300" />
                 ) : null}
                 {kindLabel}
               </span>

@@ -40,7 +40,7 @@ type GateOverviewInfo = {
 };
 
 export type GateSection = {
-  id: "overview" | "mechanics" | "patterns" | "rumble" | "cheatsheet";
+  id: "overview" | "mechanics" | "special-patterns" | "patterns" | "rumble" | "cheatsheet";
   title: LocalizedText;
   description: LocalizedText;
 };
@@ -55,6 +55,7 @@ export type GateContent = {
   overviewInfo?: GateOverviewInfo;
   sections: GateSection[];
   mechanics: GuideEntryData[];
+  specialPatterns?: GuideEntryData[];
   patterns: GuideEntryData[];
   rumble: GuideEntryData[];
   cheatsheet: {
@@ -63,7 +64,7 @@ export type GateContent = {
   };
 };
 
-const sections: GateSection[] = [
+const gate1Sections: GateSection[] = [
   {
     id: "overview",
     title: { es: "Resumen de la puerta", en: "Gate overview" },
@@ -94,6 +95,49 @@ const sections: GateSection[] = [
     description: {
       es: "Mecánica especial con daño potenciado.",
       en: "Special mechanic with boosted damage.",
+    },
+  },
+  {
+    id: "cheatsheet",
+    title: { es: "Hoja de referencia", en: "Cheatsheet" },
+    description: {
+      es: "Resumen visual para consultar durante el raid.",
+      en: "Visual summary to consult during the raid.",
+    },
+  },
+];
+
+const gate2Sections: GateSection[] = [
+  {
+    id: "overview",
+    title: { es: "Resumen de la puerta", en: "Gate overview" },
+    description: {
+      es: "Resumen del encuentro y puntos importantes.",
+      en: "Encounter overview and important points.",
+    },
+  },
+  {
+    id: "mechanics",
+    title: { es: "Mecánicas", en: "Mechanics" },
+    description: {
+      es: "Mecánicas especiales explicadas paso a paso.",
+      en: "Special mechanics explained step by step.",
+    },
+  },
+  {
+    id: "special-patterns",
+    title: { es: "Patrones especiales", en: "Special patterns" },
+    description: {
+      es: "Patrones especiales y ataques periódicos de la puerta 2.",
+      en: "Special patterns and periodical attacks of gate 2.",
+    },
+  },
+  {
+    id: "patterns",
+    title: { es: "Patrones de ataque", en: "Attack patterns" },
+    description: {
+      es: "Ataques recurrentes y cómo responder a ellos.",
+      en: "Recurring attacks and how to respond to them.",
     },
   },
   {
@@ -174,7 +218,7 @@ export const gates: Record<1 | 2, GateContent> = {
       },
     },
 
-    sections,
+    sections: gate1Sections,
 
     mechanics: [
       {
@@ -435,8 +479,8 @@ export const gates: Record<1 | 2, GateContent> = {
           en: "STAGGER (post 75 bars, recurring)"
         },
         summary: {
-          es: "Belgardin se teletransporta al centro y crea una zona a su alrededor. Debemos hacerle STAGGER mientras esquivamos los charcos y los rayos, ya que infligen muchísimo daño.",
-          en: "Belgardin teleports to the center and creates an area around himself. We must STAGGER him while dodging the puddles and lightning strikes, as they deal massive damage."
+          es: "Belgardin se teletransporta al centro. Debemos hacerle STAGGER mientras esquivamos los charcos y los rayos, ya que infligen muchísimo daño.",
+          en: "Belgardin teleports to the center. We must STAGGER him while dodging the puddles and lightning strikes, as they deal massive damage."
         },
         instructions: [
           {
@@ -1364,9 +1408,50 @@ export const gates: Record<1 | 2, GateContent> = {
       },
     },
 
-    sections,
+    sections: gate2Sections,
 
     mechanics: [
+      {
+        id: "g2-dps-check-360-clones",
+        hpBar: 360,
+        title: {
+          es: "DPS Check de los 4 clones",
+          en: "4-Clone DPS Check",
+        },
+        summary: {
+          es: "Aparecerán cuatro clones y el grupo se dividirá para superar sus respectivos DPS Checks. Después, tendrás que coordinar COUNTERS y JUST GUARDS para dirigir los ataques y las bolas hacia los clones correctos, mientras esquivas patrones de líneas.",
+          en: "Four clones will appear, and the group must split up to complete their respective DPS checks. Afterwards, you must coordinate COUNTERS and JUST GUARDS to direct attacks and orbs towards the correct clones while dodging line patterns.",
+        },
+        instructions: [
+          {
+            es: "DPS Check — Aparecerán cuatro clones. La Party 1 se encargará de los clones de la izquierda y la Party 2 de los de la derecha. Cada grupo deberá superar el DPS Check de sus clones.",
+            en: "DPS Check — Four clones will appear. Party 1 handles the clones on the left, while Party 2 handles those on the right. Each group must pass the DPS check for its clones.",
+          },
+          {
+            es: "COUNTERS — Aparecerán dos clones, situados a la 1 y a las 7. Hacedles COUNTER para activar un ataque dirigido hacia la persona que lo haya realizado. Esa persona deberá orientar el ataque hacia los clones correspondientes.",
+            en: "COUNTERS — Two clones will appear at 1 and 7 o'clock. COUNTER them to trigger an attack aimed at the player who performed the COUNTER. That player must direct the attack towards the corresponding clones.",
+          },
+          {
+            es: "Orientación de los ataques — El jugador que haga el COUNTER al clon de la 1 deberá apuntar entre las 12 y el boss. El jugador que haga el COUNTER al clon de las 7 deberá apuntar entre las 3 y las 6.",
+            en: "Attack direction — The player who COUNTERS the clone at 1 o'clock must aim between 12 o'clock and the boss. The player who COUNTERS the clone at 7 o'clock must aim between 3 and 6 o'clock.",
+          },
+          {
+            es: "JUST GUARDS y bolas — Justo después de los COUNTERS aparecerán dos bolas grandes. Tendréis que realizar dos JUST GUARDS: el primero para detener una bola y hacer que os siga, y el segundo para hacerla explotar encima de un clon.",
+            en: "JUST GUARDS and orbs — Immediately after the COUNTERS, two large orbs will appear. You must perform two JUST GUARDS: the first to stop an orb and make it follow you, and the second to make it explode on top of a clone.",
+          },
+          {
+            es: "Segunda ronda — Se repetirá la mecánica de COUNTERS y JUST GUARDS, pero los clones estarán ahora situados a las 5 y a las 11.",
+            en: "Second round — The COUNTER and JUST GUARD mechanics will repeat, but the clones will now be positioned at 5 and 11 o'clock.",
+          },
+          {
+            es: "Durante toda la mecánica — Esquiva los patrones de líneas mientras completas los DPS Checks, COUNTERS y JUST GUARDS.",
+            en: "Throughout the mechanic — Dodge the line patterns while completing the DPS checks, COUNTERS, and JUST GUARDS.",
+          },
+        ],
+        severity: "wipe",
+        videoId: "8tSIChVEYwg",
+        videoStart: 32,
+      },
       {
         id: "g2-dps-check-320",
         hpBar: 320,
@@ -1498,6 +1583,8 @@ export const gates: Record<1 | 2, GateContent> = {
         videoStart: 616,
       },
     ],
+
+    specialPatterns: [],
 
     patterns: [],
 

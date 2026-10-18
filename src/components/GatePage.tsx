@@ -51,6 +51,7 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
   const icons = {
     overview: BookOpen,
     mechanics: CircleAlert,
+    "special-patterns": Sparkles,
     patterns: Crosshair,
     rumble: Flame,
     cheatsheet: ListChecks,
@@ -184,24 +185,38 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
   };
 
   const filteredMechanics = useMemo(() => filterEntries(gate.mechanics), [gate.mechanics, searchQuery, severityFilter, lang]);
+  const filteredSpecialPatterns = useMemo(() => filterEntries(gate.specialPatterns || []), [gate.specialPatterns, searchQuery, severityFilter, lang]);
   const filteredPatterns = useMemo(() => filterEntries(gate.patterns), [gate.patterns, searchQuery, severityFilter, lang]);
   const filteredRumble = useMemo(() => filterEntries(gate.rumble), [gate.rumble, searchQuery, severityFilter, lang]);
 
-  const totalFilteredCount = filteredMechanics.length + filteredPatterns.length + filteredRumble.length;
+  const totalFilteredCount =
+    filteredMechanics.length +
+    filteredSpecialPatterns.length +
+    filteredPatterns.length +
+    filteredRumble.length;
   const isFiltering = searchQuery.trim() !== "" || severityFilter !== "all";
 
   // Counts for sidebar badges
-  const totalWipeCount = useMemo(() => {
-    return [...gate.mechanics, ...gate.patterns, ...gate.rumble].filter((e) => e.severity === "wipe").length;
+  const allEntries = useMemo(() => {
+    return [
+      ...gate.mechanics,
+      ...(gate.specialPatterns || []),
+      ...gate.patterns,
+      ...gate.rumble,
+    ];
   }, [gate]);
+
+  const totalWipeCount = useMemo(() => {
+    return allEntries.filter((e) => e.severity === "wipe").length;
+  }, [allEntries]);
 
   const totalImportantCount = useMemo(() => {
-    return [...gate.mechanics, ...gate.patterns, ...gate.rumble].filter((e) => e.severity === "important").length;
-  }, [gate]);
+    return allEntries.filter((e) => e.severity === "important").length;
+  }, [allEntries]);
 
   const totalNormalCount = useMemo(() => {
-    return [...gate.mechanics, ...gate.patterns, ...gate.rumble].filter((e) => !e.severity || e.severity === "normal").length;
-  }, [gate]);
+    return allEntries.filter((e) => !e.severity || e.severity === "normal").length;
+  }, [allEntries]);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -304,32 +319,6 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
           <div className="hero-quick-actions">
             <button
               type="button"
-              onClick={() => scrollToSection("mechanics")}
-              className="hero-action-chip"
-            >
-              <CircleAlert size={15} />
-              <span>{isEn ? "Mechanics" : "Mecánicas"}</span>
-              <span className="chip-count">5</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection("patterns")}
-              className="hero-action-chip"
-            >
-              <Crosshair size={15} />
-              <span>{isEn ? "Attack patterns" : "Patrones de ataque"}</span>
-              <span className="chip-count">{gate.patterns.length}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection("cheatsheet")}
-              className="hero-action-chip"
-            >
-              <ListChecks size={15} />
-              <span>{isEn ? "Cheatsheet" : "Hoja de referencia"}</span>
-            </button>
-            <button
-              type="button"
               onClick={handleCopyGuideLink}
               className="hero-action-chip share-chip"
               title={isEn ? "Copy page link" : "Copiar enlace de la página"}
@@ -357,6 +346,7 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
                   const isActive = activeSection === section.id;
                   let count = 0;
                   if (section.id === "mechanics") count = gate.mechanics.length;
+                  if (section.id === "special-patterns") count = gate.specialPatterns?.length || 0;
                   if (section.id === "patterns") count = gate.patterns.length;
                   if (section.id === "rumble") count = gate.rumble.length;
 
@@ -553,6 +543,9 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
                 if (section.id === "mechanics" && filteredMechanics.length === 0) {
                   return null;
                 }
+                if (section.id === "special-patterns" && filteredSpecialPatterns.length === 0) {
+                  return null;
+                }
                 if (section.id === "patterns" && filteredPatterns.length === 0) {
                   return null;
                 }
@@ -688,6 +681,21 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
                           entry={entry}
                           language={lang}
                           type="mechanic"
+                          isOpen={expandAll}
+                        />
+                      ))}
+                    </div>
+                  )}
+
+                  {/* SPECIAL PATTERNS LIST (GATE 2) */}
+                  {section.id === "special-patterns" && (
+                    <div className="guide-entry-list">
+                      {filteredSpecialPatterns.map((entry) => (
+                        <GuideEntry
+                          key={entry.id}
+                          entry={entry}
+                          language={lang}
+                          type="special-pattern"
                           isOpen={expandAll}
                         />
                       ))}
