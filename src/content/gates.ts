@@ -197,7 +197,7 @@ export const gates: Record<1 | 2, GateContent> = {
           es: [
             "Atropina / Poción de despertar",
             "Bombas oscuras",
-            "Objeto de Serca/Belgardin",
+            "Objeto de Serca / Belgardin",
           ],
           en: [
             "Atropine / Stimulant",
@@ -1411,7 +1411,7 @@ export const gates: Record<1 | 2, GateContent> = {
           es: [
             "Atropina / Poción de despertar",
             "Bombas oscuras",
-            "Objeto de Serca/Belgardin",
+            "Objeto de Serca / Belgardin",
           ],
           en: [
             "Atropine / Stimulant",

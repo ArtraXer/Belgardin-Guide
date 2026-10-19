@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   AlertTriangle,
   ShieldAlert,
@@ -68,6 +68,13 @@ export default function GuideEntry({
 }: GuideEntryProps) {
   const [copied, setCopied] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [isDetailsOpen, setIsDetailsOpen] = useState(isOpen ?? false);
+
+  useEffect(() => {
+    if (isOpen !== undefined) {
+      setIsDetailsOpen(isOpen);
+    }
+  }, [isOpen]);
 
   const text = (value: { es: string; en: string }) => value[language];
   const severity = entry.severity ?? "normal";
@@ -145,8 +152,10 @@ export default function GuideEntry({
         id={entry.id}
         open={isOpen}
         onToggle={(e) => {
+          const open = (e.target as HTMLDetailsElement).open;
+          setIsDetailsOpen(open);
           if (onToggle) {
-            onToggle((e.target as HTMLDetailsElement).open);
+            onToggle(open);
           }
         }}
         className={`guide-card guide-card-${severity} guide-card-type-${type}`}
@@ -307,7 +316,7 @@ export default function GuideEntry({
               videoTitle={videoTitle}
               language={language}
               entryId={entry.id}
-              isParentOpen={isOpen}
+              isParentOpen={isDetailsOpen}
             />
           )}
         </div>
