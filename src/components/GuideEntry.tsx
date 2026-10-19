@@ -46,11 +46,11 @@ export default function GuideEntry({
   const severityLabel =
     severity === "wipe"
       ? isEn
-        ? "Riesgo de wipe"
+        ? "Wipe risk"
         : "Riesgo de wipe"
       : severity === "important"
         ? isEn
-          ? "Importante"
+          ? "Important"
           : "Importante"
         : isEn
           ? "Normal"
@@ -280,7 +280,7 @@ export default function GuideEntry({
                 <span className="block-icon tip-icon">
                   <Lightbulb size={15} />
                 </span>
-                <h4>{isEn ? "Raid Tips & Warnings" : "Consejos y puntos críticos"}</h4>
+                <h4>{isEn ? "Tips & warnings" : "Consejos y puntos críticos"}</h4>
               </div>
               <ul className="tips-list">
                 {entry.tips.map((tip, index) => (
