@@ -1377,8 +1377,8 @@ export const gates: Record<1 | 2, GateContent> = {
     image: "/images/gate-2.webp",
 
     summary: {
-      es: "Guía de la segunda puerta. Añade aquí su contenido independiente.",
-      en: "Second gate guide. Add its independent content here.",
+      es: "Todo lo que necesitas saber para superar la puerta 2: mecánicas, patrones de ataque, consumibles y puntos críticos del combate.",
+      en: "Everything you need to clear gate 2: mechanics, attack patterns, battle items, and critical moments of the fight.",
     },
 
     overviewInfo: {
