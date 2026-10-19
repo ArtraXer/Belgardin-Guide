@@ -1921,7 +1921,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 852,
       },
       {
-        id: "g2-holding-guard-two-man-counter-walk",
+        id: "g2-pattern-holding-guard-two-man-counter",
         title: {
           es: "HOLDING GUARD + 2-MAN COUNTER",
           en: "HOLDING GUARD + 2-MAN COUNTER",
@@ -1946,6 +1946,12 @@ export const gates: Record<1 | 2, GateContent> = {
           {
             es: "Si ningún jugador realiza correctamente el JUST GUARD, aléjate para evitar el golpe en amplio alcance.",
             en: "If no player performs the JUST GUARD correctly, move away to avoid the wide-range strike.",
+          },
+        ],
+        tips: [
+          {
+            es: "Si se realiza bien el JUST GUARD mantenido, se reduce el STAGGER a Phetus.",
+            en: "If performed correctly the holding JUST GUARD, it reduces Phetus' STAGGER.",
           },
         ],
         severity: "important",
