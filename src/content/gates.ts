@@ -1959,6 +1959,107 @@ export const gates: Record<1 | 2, GateContent> = {
         videoStart: 852,
         videoEnd: 863,
       },
+      {
+        id: "g2-pattern-coop-counter",
+        title: {
+          es: "COOP COUNTER",
+          en: "COOP COUNTER",
+        },
+        summary: {
+          es: "Phetus invierte la posición de los tentáculos para golpear en la espalda y después se desplaza hacia atrás. A continuación, pide un COOP COUNTER y luego otro COUNTER.",
+          en: "Phetus reverses his tentacles to strike in the back, then moves backward. He then requires a COOP COUNTER followed by another COUNTER.",
+        },
+        instructions: [
+          {
+            es: "Cuando Phetus invierta los tentáculos, ten cuidado con los golpes en la espalda.",
+            en: "When Phetus reverses his tentacles, watch out for the strikes in the back.",
+          },
+          {
+            es: "Cuando se desplace hacia atrás, preparaos para realizar el COOP COUNTER.",
+            en: "When he moves backward, prepare to perform the COOP COUNTER.",
+          },
+          {
+            es: "Después del COOP COUNTER, realiza otro COUNTER.",
+            en: "After the COOP COUNTER, perform another COUNTER.",
+          },
+        ],
+        severity: "normal",
+        videoId: "8tSIChVEYwg",
+        videoStart: 864,
+        videoEnd: 873,
+      },
+      {
+        id: "g2-pattern-puddles-guard",
+        title: {
+          es: "PUDDLES & GUARD",
+          en: "PUDDLES & GUARD",
+        },
+        summary: {
+          es: "Phetus coloca los tentáculos formando una mariposa y aparecen charcos. Tendrás que hacer JUST GUARD a la bola que sostiene delante. Después, se desplazará mientras vuelven a aparecer charcos y pedirá otro JUST GUARD cuando vaya a golpear la bola, aproximadamente 1,5 segundos después del brillo.",
+          en: "Phetus positions his tentacles in a butterfly shape, and puddles appear. You must perform JUST GUARD on the orb he holds in front of him. Then, he will move while more puddles appear and require another JUST GUARD when he is about to strike the orb, approximately 1.5 seconds after the flash.",
+        },
+        instructions: [
+          {
+            es: "Cuando Phetus coloque los tentáculos formando una mariposa, esquiva los charcos que aparezcan.",
+            en: "When Phetus positions his tentacles in a butterfly shape, dodge the puddles that appear.",
+          },
+          {
+            es: "Realiza JUST GUARD a la bola que sostiene delante.",
+            en: "Perform JUST GUARD on the orb he holds in front of him.",
+          },
+          {
+            es: "Después, Phetus se desplazará mientras aparecen más charcos. Sigue esquivándolos.",
+            en: "Phetus will then move while more puddles appear. Keep dodging them.",
+          },
+          {
+            es: "Cuando brille, espera aproximadamente 1,5 segundos y realiza el segundo JUST GUARD justo cuando Phetus vaya a golpearla.",
+            en: "When it flashes, wait approximately 1.5 seconds and perform the second JUST GUARD just as Phetus is about to strike it.",
+          },
+        ],
+        severity: "important",
+        videoId: "8tSIChVEYwg",
+        videoStart: 874,
+        videoEnd: 885,
+      },
+      {
+        id: "g2-puddles-guard",
+        title: {
+          es: "PUDDLES + GUARD",
+          en: "PUDDLES + GUARD",
+        },
+        summary: {
+          es: "Phetus coloca los tentáculos formando una mariposa y aparecen charcos. Tendrás que hacer JUST GUARD a la bola que sostiene delante. Después, se desplazará mientras aparecen más charcos y pedirá otro JUST GUARD cuando vaya a golpear la bola, aproximadamente 1,5 segundos después del brillo. En la versión mejorada, tras la mecánica de las 100 barras, el orden de los JUST GUARDS se invierte.",
+          en: "Phetus positions his tentacles in a butterfly shape, and puddles appear. You must perform JUST GUARD on the orb he holds in front of him. Then, he moves while more puddles appear and requires another JUST GUARD when he is about to strike the orb, approximately 1.5 seconds after the flash. In the enhanced version, after the 100-bar mechanic, the order of the JUST GUARDS is reversed.",
+        },
+        instructions: [
+          {
+            es: "Cuando Phetus coloque los tentáculos formando una mariposa, esquiva los charcos que aparezcan.",
+            en: "When Phetus positions his tentacles in a butterfly shape, dodge the puddles that appear.",
+          },
+          {
+            es: "Realiza JUST GUARD a la bola que sostiene delante.",
+            en: "Perform JUST GUARD on the orb he holds in front of him.",
+          },
+          {
+            es: "Después, Phetus se desplazará mientras aparecen más charcos. Cuando brille, espera aproximadamente 1,5 segundos y realiza el siguiente JUST GUARD justo cuando vaya a golpearla.",
+            en: "Phetus will then move while more puddles appear. When it flashes, wait approximately 1.5 seconds and perform the next JUST GUARD just as he is about to strike it.",
+          },
+          {
+            es: "Versión mejorada: después de la mecánica de las 100 barras, el orden de los JUST GUARDS se invierte. Primero tendrás que hacer el JUST GUARD lento y después el rápido.",
+            en: "Enhanced version: after the 100-bar mechanic, the order of the JUST GUARDS is reversed. You must perform the slow JUST GUARD first, followed by the fast one.",
+          },
+        ],
+        tips: [
+          {
+            es: "Cuando este mejorado, ten cuidado con los charcos que pueden stunearte.",
+            en: "When it's enhanced, watch out for puddles that can stun you.",
+          },
+        ],
+        severity: "normal",
+        videoId: "8tSIChVEYwg",
+        videoStart: 874,
+        videoEnd: 898,
+      },
     ],
 
     rumble: [

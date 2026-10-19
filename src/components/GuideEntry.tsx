@@ -109,6 +109,7 @@ export default function GuideEntry({
       "agarrar",
       "agarrarte",
       "agarre",
+      "agarrará.",
       "AGARRAR",
       "AGARRARTE",
       "AGARRE",
