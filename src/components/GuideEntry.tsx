@@ -8,15 +8,12 @@ import {
   Eye,
   ListOrdered,
   Lightbulb,
-  ExternalLink,
   Copy,
   Check,
   Maximize2,
   X,
   Play,
   Swords,
-  Flame,
-  Sparkles,
 } from "lucide-react";
 import type { GuideEntryData } from "@/content/gates";
 import YouTubeClipPlayer from "@/components/YouTubeClipPlayer";
@@ -236,7 +233,7 @@ export default function GuideEntry({
                 <span className="block-icon">
                   <ListOrdered size={15} />
                 </span>
-                <h4>{isEn ? "Execution Steps (What to do)" : "Pasos a seguir (Cómo resolverlo)"}</h4>
+                <h4>{isEn ? "Execution steps (What to do)" : "Pasos a seguir (Cómo resolverlo)"}</h4>
               </div>
               <ol className="steps-list">
                 {entry.instructions.map((step, index) => (
@@ -256,7 +253,7 @@ export default function GuideEntry({
                 <span className="block-icon">
                   <Maximize2 size={15} />
                 </span>
-                <h4>{isEn ? "Reference Diagram & Arena Layout" : "Diagrama de referencia y posicionamiento"}</h4>
+                <h4>{isEn ? "Reference diagram" : "Diagrama de referencia"}</h4>
               </div>
               <div className="image-preview-wrapper" onClick={() => setLightboxOpen(true)}>
                 <img
@@ -326,7 +323,7 @@ export default function GuideEntry({
             </button>
             <img src={entry.image} alt={text(entry.title)} className="lightbox-img" />
             <div className="lightbox-caption">
-              <strong>{text(entry.title)}</strong> — {isEn ? "Reference Image" : "Imagen de referencia"}
+              <strong>{text(entry.title)}</strong> — {isEn ? "Reference image" : "Imagen de referencia"}
             </div>
           </div>
         </div>

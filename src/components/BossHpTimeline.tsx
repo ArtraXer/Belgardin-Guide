@@ -1,6 +1,6 @@
 "use client";
 
-import { ShieldAlert, AlertTriangle, Swords, Flame, Sparkles } from "lucide-react";
+import { ShieldAlert, AlertTriangle, Swords, Flame } from "lucide-react";
 
 export type Milestone = {
   bars: number | string;

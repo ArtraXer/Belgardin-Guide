@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import GatePage from "@/components/GatePage";
-import type { Language } from "@/components/LanguageProvider";
 
 const locales = ["es", "en"];
 
