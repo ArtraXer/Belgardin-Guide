@@ -345,8 +345,8 @@ export const gates: Record<1 | 2, GateContent> = {
             en: "Category B — If a yellow flash appears, perform JUST GUARD before the circle reaches the edge. If there is no flash, move to the corner of the grab area.",
           },
           {
-            es: "Categoría C — Esquiva las líneas cruzadas y el deslizamiento que recorre todo un lado. Para evitar el deslizamiento, permanece en la dirección hacia la que mira el cuerpo del jefe.",
-            en: "Category C — Dodge the crossing lines and the slide that travels along an entire side. To avoid the slide, stay in the direction the boss's body is facing.",
+            es: "Categoría C — Esquiva las líneas cruzadas que recorre todo un lado. Para evitar el deslizamiento, permanece en la dirección hacia la que mira el cuerpo del jefe.",
+            en: "Category C — Dodge the crossing lines that run across an entire side. To avoid the slide, stay in the direction the boss's body is facing.",
           },
         ],
         tips: [
@@ -426,7 +426,7 @@ export const gates: Record<1 | 2, GateContent> = {
           en: "STAGGER Check",
         },
         summary: {
-          es: "Tres clones aparecen en formación de triángulo invertido. Hay que completar el STAGGER de los tres al mismo tiempo o se reinicia el aturdimiento y es wipe.",
+          es: "Tres clones aparecen en formación de triángulo invertido. Hay que completar el STAGGER de los tres al mismo tiempo o se reinicia el STAGGER y seguramente sea wipe.",
           en: "Three clones appear in an inverted triangle formation. All three must be STAGGERED at the same time, or the STAGGER resets and the raid wipes.",
         },
         recognition: {
@@ -622,7 +622,7 @@ export const gates: Record<1 | 2, GateContent> = {
         ],
         severity: "important",
         videoId: "wyY55AEN63E",
-        videoStart: 839.5,
+        videoStart: 839,
         videoEnd: 849,
       },
       {
@@ -686,7 +686,7 @@ export const gates: Record<1 | 2, GateContent> = {
         ],
         severity: "wipe",
         videoId: "wyY55AEN63E",
-        videoStart: 849.5,
+        videoStart: 849,
         videoEnd: 876,
       },
       {
@@ -837,7 +837,7 @@ export const gates: Record<1 | 2, GateContent> = {
         ],
         severity: "normal",
         videoId: "wyY55AEN63E",
-        videoStart: 630.5,
+        videoStart: 630,
         videoEnd: 639,
       },
       {
@@ -869,7 +869,7 @@ export const gates: Record<1 | 2, GateContent> = {
         severity: "normal",
         videoId: "wyY55AEN63E",
         videoStart: 640,
-        videoEnd: 646.5,
+        videoEnd: 647,
       },
       {
         id: "g1-pattern-velganus-pizza",
@@ -926,7 +926,7 @@ export const gates: Record<1 | 2, GateContent> = {
         ],
         severity: "normal",
         videoId: "wyY55AEN63E",
-        videoStart: 659.5,
+        videoStart: 659,
         videoEnd: 678,
       },
       {
@@ -1014,7 +1014,7 @@ export const gates: Record<1 | 2, GateContent> = {
         severity: "normal",
         videoId: "wyY55AEN63E",
         videoStart: 704,
-        videoEnd: 716.5,
+        videoEnd: 717,
       },
       {
         id: "g1-pattern-spacebar-and-counter",
@@ -1293,7 +1293,7 @@ export const gates: Record<1 | 2, GateContent> = {
         ],
         severity: "important",
         videoId: "wyY55AEN63E",
-        videoStart: 828.5,
+        videoStart: 828,
         videoEnd: 839,
       },
     ],
@@ -1330,6 +1330,9 @@ export const gates: Record<1 | 2, GateContent> = {
           },
         ],
         severity: "important",
+        videoId: "wyY55AEN63E",
+        videoStart: 482,
+        videoEnd: 500,
       },
 
       {
@@ -1356,15 +1359,18 @@ export const gates: Record<1 | 2, GateContent> = {
             en: "Perform JUST GUARD after that one-second delay.",
           },
         ],
-        severity: "important"
+        severity: "important",
+        videoId: "wyY55AEN63E",
+        videoStart: 508,
+        videoEnd: 516,
       },
     ],
 
     cheatsheet: {
-      image: null,
+      image: "/images/belgardin/gate-one/belgardin-gate1-belgardin.webp",
       alt: {
-        es: "Cheatsheet de ejemplo para la puerta 1",
-        en: "Example cheat sheet for Gate 1",
+        es: "Cheatsheet de la puerta 1",
+        en: "Gate 1 cheatsheet",
       },
     },
   },
@@ -1743,7 +1749,7 @@ export const gates: Record<1 | 2, GateContent> = {
         severity: "important",
         videoId: "8tSIChVEYwg",
         videoStart: 765,
-        videoEnd: 773.5,
+        videoEnd: 774,
       },
       {
         id: "g2-pattern-clockwise-grab",
@@ -1780,7 +1786,7 @@ export const gates: Record<1 | 2, GateContent> = {
         severity: "important",
         videoId: "8tSIChVEYwg",
         videoStart: 774,
-        videoEnd: 796.5,
+        videoEnd: 797,
       },
       {
         id: "g2-pattern-purple-grab",
@@ -1847,8 +1853,8 @@ export const gates: Record<1 | 2, GateContent> = {
         ],
         severity: "important",
         videoId: "8tSIChVEYwg",
-        videoStart: 821.5,
-        videoEnd: 828.5,
+        videoStart: 821,
+        videoEnd: 829,
       },
       {
         id: "g2-pattern-holding-guard-guard",
@@ -2521,10 +2527,10 @@ export const gates: Record<1 | 2, GateContent> = {
     ],
 
     cheatsheet: {
-      image: null,
+      image: "/images/belgardin/gate-two/belgardin-gate2-phetus-an-kragma.webp",
       alt: {
         es: "Cheatsheet de la puerta 2",
-        en: "Gate 2 cheat sheet",
+        en: "Gate 2 cheatsheet",
       },
     },
   },

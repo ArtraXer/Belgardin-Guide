@@ -110,8 +110,9 @@ export default function YouTubeClipPlayer({
 
   const formatTimestamp = (seconds?: number) => {
     if (seconds === undefined) return "";
-    const m = Math.floor(seconds / 60);
-    const s = seconds % 60;
+    const totalSecs = Math.floor(seconds);
+    const m = Math.floor(totalSecs / 60);
+    const s = totalSecs % 60;
     return `${m}:${s < 10 ? "0" : ""}${s}`;
   };
 
@@ -172,10 +173,10 @@ export default function YouTubeClipPlayer({
           playerVars.origin = window.location.origin;
         }
         if (videoStart !== undefined) {
-          playerVars.start = videoStart;
+          playerVars.start = Math.floor(videoStart);
         }
         if (videoEnd !== undefined) {
-          playerVars.end = videoEnd;
+          playerVars.end = Math.ceil(videoEnd);
         }
 
         const player = new window.YT.Player(mountPoint.id, {
@@ -185,6 +186,9 @@ export default function YouTubeClipPlayer({
             onReady: (event: any) => {
               if (isCancelled) return;
               playerRef.current = event.target;
+              if (videoStart !== undefined && videoStart % 1 !== 0) {
+                event.target.seekTo(videoStart, true);
+              }
               setIsReady(true);
               clearTimeout(fallbackTimeout);
             },
@@ -210,9 +214,10 @@ export default function YouTubeClipPlayer({
               else if (state === window.YT?.PlayerState.PLAYING) {
                 setIsPlaying(true);
                 const currentTime = event.target.getCurrentTime();
+                const seekTolerance = 2.0;
                 const shouldReset =
                   wasEndedRef.current ||
-                  (videoStart !== undefined && currentTime < videoStart - 0.75) ||
+                  (videoStart !== undefined && currentTime < videoStart - seekTolerance) ||
                   (videoEnd !== undefined && currentTime >= videoEnd);
 
                 if (shouldReset && videoStart !== undefined) {
@@ -293,17 +298,17 @@ export default function YouTubeClipPlayer({
   };
 
   const watchHref = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}${
-    videoStart !== undefined ? `&t=${videoStart}s` : ""
+    videoStart !== undefined ? `&t=${Math.floor(videoStart)}s` : ""
   }`;
 
   const durationSec =
     videoStart !== undefined && videoEnd !== undefined
-      ? videoEnd - videoStart
+      ? Math.round((videoEnd - videoStart) * 10) / 10
       : undefined;
 
   const fallbackParams = new URLSearchParams();
-  if (videoStart !== undefined) fallbackParams.set("start", String(videoStart));
-  if (videoEnd !== undefined) fallbackParams.set("end", String(videoEnd));
+  if (videoStart !== undefined) fallbackParams.set("start", String(Math.floor(videoStart)));
+  if (videoEnd !== undefined) fallbackParams.set("end", String(Math.ceil(videoEnd)));
   if (fallbackKey > 0) fallbackParams.set("autoplay", "1");
   const fallbackSrc = `https://www.youtube.com/embed/${encodeURIComponent(
     videoId

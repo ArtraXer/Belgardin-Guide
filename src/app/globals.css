@@ -2497,76 +2497,397 @@ a {
     font-size: 0.8rem;
 }
 
-.cheatsheet-container {
+/* ==========================================================
+   CHEATSHEET SHOWCASE - FOCUSED POSTER & VIEWER
+   ========================================================== */
+.cheatsheet-showcase-container {
+    position: relative;
+    width: 100%;
+    margin-top: 14px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-    margin-top: 14px;
+    align-items: center;
 }
 
-.cheatsheet-frame {
+/* Ambient glow centered behind the cheatsheet */
+.cheatsheet-ambient-glow {
+    position: absolute;
+    width: 80%;
+    height: 75%;
+    top: 12%;
+    left: 10%;
+    background: radial-gradient(circle at 50% 35%, rgba(168, 85, 247, 0.35), rgba(244, 63, 94, 0.16) 55%, transparent 75%);
+    filter: blur(36px);
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 30px;
+    opacity: 0.85;
+    transition: opacity 0.3s ease;
+}
+
+.cheatsheet-showcase-container:hover .cheatsheet-ambient-glow {
+    opacity: 1;
+}
+
+.cheatsheet-card {
     position: relative;
-    border-radius: 16px;
+    z-index: 1;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    border-radius: 20px;
     overflow: hidden;
-    border: 1px solid var(--line);
+    background: linear-gradient(180deg, #131422 0%, #07080f 100%);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    transition: max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.cheatsheet-card.is-expanded {
+    max-width: 100%;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(168, 85, 247, 0.25);
+}
+
+.cheatsheet-card:hover {
+    border-color: rgba(196, 174, 255, 0.55);
+}
+
+/* Toolbar */
+.cheatsheet-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: rgba(18, 20, 32, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    flex-wrap: wrap;
+}
+
+.cheatsheet-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cheatsheet-tag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #c4aaff;
+    text-transform: uppercase;
+}
+
+.cheatsheet-res-badge {
+    font-size: 0.66rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: rgba(168, 85, 247, 0.2);
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    color: #f3e8ff;
+    letter-spacing: 0.04em;
+}
+
+.cheatsheet-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cheatsheet-tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.cheatsheet-tool-btn:hover {
+    background: rgba(168, 85, 247, 0.25);
+    border-color: rgba(196, 174, 255, 0.5);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.cheatsheet-tool-btn.active {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.4), rgba(126, 58, 242, 0.3));
+    border-color: rgba(196, 174, 255, 0.7);
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.35);
+}
+
+.cheatsheet-tool-btn.cheatsheet-btn-glow {
+    background: linear-gradient(135deg, rgba(147, 51, 234, 0.35), rgba(126, 34, 206, 0.25));
+    border-color: rgba(196, 174, 255, 0.4);
+    color: #f5f3ff;
+}
+
+.cheatsheet-tool-btn.cheatsheet-btn-glow:hover {
+    background: linear-gradient(135deg, rgba(147, 51, 234, 0.6), rgba(126, 34, 206, 0.5));
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 16px rgba(168, 85, 247, 0.45);
+}
+
+.cheatsheet-tool-btn.icon-only {
+    padding: 7px 9px;
+}
+
+@media (max-width: 580px) {
+    .tool-btn-label {
+        display: none;
+    }
+}
+
+/* Image frame */
+.cheatsheet-image-frame {
+    position: relative;
+    overflow: hidden;
     cursor: zoom-in;
-    background: #090a10;
-    max-width: 100%;
+    background: #06070b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.cheatsheet-img {
+.cheatsheet-main-img {
     display: block;
-    width: auto;
+    width: 100%;
     height: auto;
-    max-width: 100%;
-    max-height: 850px;
     object-fit: contain;
-    transition: transform 0.3s ease;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.cheatsheet-frame:hover .cheatsheet-img {
+.cheatsheet-image-frame:hover .cheatsheet-main-img {
     transform: scale(1.015);
 }
 
-.cheatsheet-hover-prompt {
+.cheatsheet-hover-overlay {
     position: absolute;
-    bottom: 14px;
-    right: 14px;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 65%, rgba(6, 7, 12, 0.9) 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.cheatsheet-image-frame:hover .cheatsheet-hover-overlay {
+    opacity: 1;
+}
+
+.cheatsheet-hover-prompt {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 7px 14px;
+    padding: 9px 20px;
     border-radius: 999px;
-    background: rgba(10, 11, 18, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(15, 17, 28, 0.92);
+    border: 1px solid rgba(196, 174, 255, 0.5);
     color: #ffffff;
-    font-size: 0.8rem;
+    font-size: 0.84rem;
     font-weight: 700;
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    transition: all 0.2s ease;
 }
 
-.cheatsheet-download-btn {
+.cheatsheet-image-frame:hover .cheatsheet-hover-prompt {
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 24px rgba(168, 85, 247, 0.5);
+}
+
+/* Bottom Bar */
+.cheatsheet-bottom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 20px;
+    background: rgba(13, 14, 24, 0.95);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.cheatsheet-bottom-tip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #94a3b8;
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+
+.bottom-tip-icon {
+    flex-shrink: 0;
+    color: #c4aaff;
+}
+
+.cheatsheet-quick-open-link {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    padding: 10px 20px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(126, 58, 242, 0.15));
-    border: 1px solid rgba(196, 174, 255, 0.4);
-    color: #f3edff;
-    font-size: 0.84rem;
-    font-weight: 800;
+    gap: 6px;
+    color: #c4aaff;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.cheatsheet-quick-open-link:hover {
+    color: #ffffff;
+    background: rgba(168, 85, 247, 0.2);
+}
+
+/* ==========================================================
+   CHEATSHEET ENHANCED LIGHTBOX
+   ========================================================== */
+.cheatsheet-lightbox {
+    position: relative;
+    max-width: 95vw;
+    max-height: 95vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lightbox-top-toolbar {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 16px;
+    margin-bottom: 12px;
+    background: rgba(18, 20, 32, 0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    flex-wrap: wrap;
+}
+
+.lightbox-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.lightbox-title-wrap strong {
+    font-size: 0.88rem;
+    color: #f8fafc;
+}
+
+.lightbox-hint {
+    font-size: 0.72rem;
+    color: #94a3b8;
+}
+
+.lightbox-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lightbox-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.lightbox-action-btn:hover {
+    background: rgba(168, 85, 247, 0.3);
+    border-color: rgba(196, 174, 255, 0.6);
+}
+
+.lightbox-action-btn.icon-only {
+    padding: 6px 9px;
+}
+
+.lightbox-close-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(244, 63, 94, 0.18);
+    border: 1px solid rgba(244, 63, 94, 0.4);
+    color: #fca5a5;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
-.cheatsheet-download-btn:hover {
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.4), rgba(126, 58, 242, 0.3));
-    border-color: rgba(196, 174, 255, 0.7);
+.lightbox-close-icon-btn:hover {
+    background: rgba(244, 63, 94, 0.35);
+    border-color: rgba(244, 63, 94, 0.8);
     color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(168, 85, 247, 0.25);
+    transform: scale(1.05);
+}
+
+.lightbox-image-scroll {
+    max-height: 85vh;
+    max-width: 95vw;
+    overflow: auto;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    cursor: zoom-in;
+}
+
+.cheatsheet-lightbox.is-zoomed .lightbox-image-scroll {
+    cursor: zoom-out;
+}
+
+.cheatsheet-modal-img.zoom-fit {
+    max-height: 84vh;
+    max-width: 92vw;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(168, 85, 247, 0.25);
+}
+
+.cheatsheet-modal-img.zoom-actual {
+    max-width: none;
+    max-height: none;
+    width: 1400px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
 }
 
 /* ==========================================================

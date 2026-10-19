@@ -733,6 +733,7 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
                       image={gate.cheatsheet.image}
                       alt={gate.cheatsheet.alt[lang]}
                       language={lang}
+                      gateNumber={gateNumber}
                     />
                   )}
                 </section>

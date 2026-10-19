@@ -116,8 +116,9 @@ export default function GuideEntry({
 
   const formatTimestamp = (seconds?: number) => {
     if (seconds === undefined) return "";
-    const m = Math.floor(seconds / 60);
-    const s = seconds % 60;
+    const totalSecs = Math.floor(seconds);
+    const m = Math.floor(totalSecs / 60);
+    const s = totalSecs % 60;
     return `${m}:${s < 10 ? "0" : ""}${s}`;
   };
 
