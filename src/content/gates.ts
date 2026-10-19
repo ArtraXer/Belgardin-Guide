@@ -141,6 +141,14 @@ const gate2Sections: GateSection[] = [
     },
   },
   {
+    id: "rumble",
+    title: { es: "Rumble", en: "Rumble" },
+    description: {
+      es: "Mecánica especial con daño potenciado.",
+      en: "Special mechanic with boosted damage.",
+    },
+  },
+  {
     id: "cheatsheet",
     title: { es: "Hoja de referencia", en: "Cheatsheet" },
     description: {
@@ -222,15 +230,15 @@ export const gates: Record<1 | 2, GateContent> = {
 
     mechanics: [
       {
-        id: "g1-mechanic-270-coffins",
+        id: "g1-mechanic-coffins-270",
         hpBar: 270,
         title: {
           es: "Ataúdes",
           en: "Coffins",
         },
         summary: {
-          es: "Esta mecánica se repite cada 5 minutos y se mejora después de la primera vez. El grupo deberá coordinarse para realizar stagger a los ataúdes y utilizar las líneas para dirigir los fantasmas.",
-          en: "This mechanic repeats every 5 minutes and enhances after its first time. The group must coordinate to stagger the coffins and use the beams to direct the ghosts.",
+          es: "Esta mecánica se repite cada 5 minutos y se mejora después de la primera vez. El grupo deberá coordinarse para realizar stagger a los ataúdes y utilizar las líneas para matar a los fantasmas.",
+          en: "This mechanic repeats every 5 minutes and enhances after its first time. The group must coordinate to stagger the coffins and use the beams to kill the ghosts.",
         },
         recognition: {
           es: "La mecánica comienza con la aparición de varios ataúdes. En la primera ejecución aparecen 3; después de 5 minutos, la mecánica mejorada presenta 4 ataúdes.",
@@ -267,7 +275,7 @@ export const gates: Record<1 | 2, GateContent> = {
 
 
       {
-        id: "g1-mechanic-240-coffin-counter-guard",
+        id: "g1-mechanic-coffin-counter-guard-240",
         hpBar: 240,
         title: {
           es: "Counter / Guard a los ataúdes",
@@ -312,7 +320,7 @@ export const gates: Record<1 | 2, GateContent> = {
 
 
       {
-        id: "g1-mechanic-190-dps-check",
+        id: "g1-mechanic-dps-check-190",
         hpBar: 190,
         title: {
           es: "DPS Check",
@@ -358,7 +366,7 @@ export const gates: Record<1 | 2, GateContent> = {
 
 
       {
-        id: "just-guards-115",
+        id: "g1-mechanic-just-guards-115",
         hpBar: 115,
         title: {
           es: "JUST GUARDS",
@@ -411,7 +419,7 @@ export const gates: Record<1 | 2, GateContent> = {
 
 
       {
-        id: "stagger-check-75",
+        id: "g1-mechanic-stagger-check-75",
         hpBar: 75,
         title: {
           es: "STAGGER Check",
@@ -473,7 +481,7 @@ export const gates: Record<1 | 2, GateContent> = {
 
     patterns: [
       {
-        id: "stagger-post-75",
+        id: "g1-pattern-stagger-post-75",
         title: {
           es: "STAGGER (post 75 regularmente)",
           en: "STAGGER (post 75 bars, recurring)"
@@ -504,7 +512,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 532,
       },
       {
-        id: "line-opening-attack",
+        id: "g1-pattern-line-opening-attack",
         title: {
           es: "Línea (ataque de inicio)",
           en: "Line (opening attack)"
@@ -529,7 +537,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 543,
       },
       {
-        id: "medusa",
+        id: "g1-pattern-medusa",
         title: {
           es: "MEDUSA",
           en: "MEDUSA"
@@ -554,7 +562,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 553,
       },
       {
-        id: "triangle-safe-spot",
+        id: "g1-pattern-triangle-safe-spot",
         title: {
           es: "TRIANGLE SAFE SPOT",
           en: "TRIANGLE SAFE SPOT"
@@ -589,7 +597,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 575,
       },
       {
-        id: "triangle-corner",
+        id: "g1-pattern-triangle-corner",
         title: {
           es: "TRIANGLE CORNER",
           en: "TRIANGLE CORNER",
@@ -618,7 +626,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 849,
       },
       {
-        id: "coffin-swing",
+        id: "g1-pattern-coffin-swing",
         title: {
           es: "COFFIN SWING",
           en: "COFFIN SWING"
@@ -651,7 +659,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 592,
       },
       {
-        id: "coffin-beam",
+        id: "g1-pattern-coffin-beam",
         title: {
           es: "COFFIN BEAM",
           en: "COFFIN BEAM",
@@ -682,7 +690,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 876,
       },
       {
-        id: "holding-guard",
+        id: "g1-pattern-holding-guard",
         title: {
           es: "HOLDING GUARD",
           en: "HOLDING GUARD"
@@ -717,7 +725,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 600,
       },
       {
-        id: "butterfly",
+        id: "g1-pattern-butterfly",
         title: {
           es: "BUTTERFLY",
           en: "BUTTERFLY"
@@ -746,7 +754,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 612,
       },
       {
-        id: "red-pizza",
+        id: "g1-pattern-red-pizza",
         title: {
           es: "RED PIZZA",
           en: "RED PIZZA"
@@ -775,7 +783,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 621,
       },
       {
-        id: "run-and-counter",
+        id: "g1-pattern-run-and-counter",
         title: {
           es: "RUN & COUNTER",
           en: "RUN & COUNTER"
@@ -804,7 +812,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 630,
       },
       {
-        id: "space-bar",
+        id: "g1-pattern-space-bar",
         title: {
           es: "SPACE BAR",
           en: "SPACE BAR"
@@ -833,7 +841,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 639,
       },
       {
-        id: "side-slash",
+        id: "g1-pattern-side-slash",
         title: {
           es: "SIDE SLASH",
           en: "SIDE SLASH"
@@ -864,7 +872,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 646.5,
       },
       {
-        id: "velganus-pizza",
+        id: "g1-pattern-velganus-pizza",
         title: {
           es: "VELGANUS PIZZA",
           en: "VELGANUS PIZZA"
@@ -893,7 +901,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 659,
       },
       {
-        id: "imprison-and-grab",
+        id: "g1-pattern-imprison-and-grab",
         title: {
           es: "IMPRISON & GRAB",
           en: "IMPRISON & GRAB"
@@ -922,7 +930,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 678,
       },
       {
-        id: "back-and-head",
+        id: "g1-pattern-back-and-head",
         title: {
           es: "BACK & HEAD",
           en: "BACK & HEAD"
@@ -951,7 +959,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 690,
       },
       {
-        id: "aeo-x5",
+        id: "g1-pattern-aeo-x5",
         title: {
           es: "AEO x5",
           en: "AEO x5"
@@ -976,7 +984,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 703,
       },
       {
-        id: "guard-and-dps",
+        id: "g1-pattern-guard-and-dps",
         title: {
           es: "GUARD & DPS",
           en: "GUARD & DPS",
@@ -1009,7 +1017,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 716.5,
       },
       {
-        id: "spacebar-and-counter",
+        id: "g1-pattern-spacebar-and-counter",
         title: {
           es: "SPACE BAR & COUNTER",
           en: "SPACE BAR & COUNTER",
@@ -1044,7 +1052,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 725,
       },
       {
-        id: "spacebar-and-holding-guard",
+        id: "g1-pattern-spacebar-and-holding-guard",
         title: {
           es: "SPACE BAR & HOLDING GUARD",
           en: "SPACE BAR & HOLDING GUARD",
@@ -1083,7 +1091,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 750,
       },
       {
-        id: "boomerang",
+        id: "g1-pattern-boomerang",
         title: {
           es: "BOOMERANG",
           en: "BOOMERANG",
@@ -1116,7 +1124,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 762,
       },
       {
-        id: "back-step-pizza",
+        id: "g1-pattern-back-step-pizza",
         title: {
           es: "BACK STEP PIZZA",
           en: "BACK STEP PIZZA",
@@ -1145,7 +1153,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 774,
       },
       {
-        id: "teleport-grab",
+        id: "g1-pattern-teleport-grab",
         title: {
           es: "TELEPORT GRAB",
           en: "TELEPORT GRAB",
@@ -1217,7 +1225,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 810,
       },
       {
-        id: "spacebar-and-medusa",
+        id: "g1-pattern-spacebar-and-medusa",
         title: {
           es: "SPACE BAR & MEDUSA",
           en: "SPACE BAR & MEDUSA",
@@ -1260,7 +1268,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoEnd: 828,
       },
       {
-        id: "back-step-coop-counter",
+        id: "g1-pattern-back-step-coop-counter",
         title: {
           es: "Back step + COOP COUNTER",
           en: "Back Step + COOP COUNTER",
@@ -1292,7 +1300,7 @@ export const gates: Record<1 | 2, GateContent> = {
 
     rumble: [
       {
-        id: "rumble-first-dps-check",
+        id: "g1-rumble-first-dps-check",
         title: {
           es: "Después de la primera barra de DPS Check",
           en: "After the First DPS Check Bar",
@@ -1325,7 +1333,7 @@ export const gates: Record<1 | 2, GateContent> = {
       },
 
       {
-        id: "rumble-second-dps-check",
+        id: "g1-rumble-second-dps-check",
         title: {
           es: "Después de la segunda barra de DPS Check",
           en: "After the Second DPS Check Bar",
@@ -1365,7 +1373,7 @@ export const gates: Record<1 | 2, GateContent> = {
     number: 2,
     bossName: { es: "Phetus an Kragma", en: "Phetus an Kragma" },
     subtitle: { es: "Colosos de la Tempestad", en: "Colossi of the Tempest" },
-    hpBarsTotal: 280,
+    hpBarsTotal: 360,
     image: "/images/gate-2.webp",
 
     summary: {
@@ -1412,7 +1420,7 @@ export const gates: Record<1 | 2, GateContent> = {
 
     mechanics: [
       {
-        id: "g2-dps-check-360-clones",
+        id: "g2-mechanic-dps-check-360-clones",
         hpBar: 360,
         title: {
           es: "DPS Check de los 4 clones",
@@ -1453,7 +1461,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoStart: 32,
       },
       {
-        id: "g2-dps-check-320",
+        id: "g2-mechanic-dps-check-320",
         hpBar: 320,
         title: {
           es: "DPS Check + DR Mobs",
@@ -1486,7 +1494,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoStart: 196,
       },
       {
-        id: "g2-red-zone-dps-check-280",
+        id: "g2-mechanic-red-zone-dps-check-280",
         hpBar: 280,
         title: {
           es: "RED ZONE DPS Check",
@@ -1517,7 +1525,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoStart: 352,
       },
       {
-        id: "g2-stagger-200",
+        id: "g2-mechanic-stagger-200",
         hpBar: 200,
         title: {
           es: "STAGGER",
@@ -1546,7 +1554,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoStart: 557,
       },
       {
-        id: "g2-landing-stagger-100",
+        id: "g2-mechanic-landing-stagger-100",
         hpBar: 100,
         title: {
           es: "LANDING STAGGER",
@@ -1586,7 +1594,7 @@ export const gates: Record<1 | 2, GateContent> = {
 
     specialPatterns: [
       {
-        id: "g2-three-grabs-special-pattern",
+        id: "g2-special-pattern-three-grabs",
         title: {
           es: "3 GRABS",
           en: "3 GRABS",
@@ -1620,7 +1628,7 @@ export const gates: Record<1 | 2, GateContent> = {
         videoStart: 469,
       },
       {
-        id: "g2-cone-green-flames-special-pattern",
+        id: "g2-special-pattern-cone-green-flames",
         title: {
           es: "CONO + LLAMAS VERDES",
           en: "CONE + GREEN FLAMES",
@@ -1649,9 +1657,336 @@ export const gates: Record<1 | 2, GateContent> = {
       },
     ],
 
-    patterns: [],
+    patterns: [
+      {
+        id: "g2-pattern-grab-coop-counter",
+        title: {
+          es: "GRAB + COOP COUNTER",
+          en: "GRAB + COOP COUNTER",
+        },
+        summary: {
+          es: "Phetus clava dos tentáculos y se desplaza hacia atrás. Después, carga hacia delante intentando agarrar a los jugadores. Al terminar el agarre, pide un COOP COUNTER en la dirección desde la que comenzó el agarre.",
+          en: "Phetus embeds two tentacles and moves backward. He then charges forward, attempting to grab players. After the grab ends, he requires a COOP COUNTER in the direction from which the grab started.",
+        },
+        instructions: [
+          {
+            es: "Cuando Phetus clave los dos tentáculos y retroceda, prepárate para su siguiente ataque.",
+            en: "When Phetus embeds both tentacles and moves backward, prepare for his next attack.",
+          },
+          {
+            es: "Phetus cargará hacia delante intentando agarrarte. La zona segura para evitar el agarre es detrás de él.",
+            en: "Phetus will charge forward and attempt to grab you. The safe spot to avoid the grab is behind him.",
+          },
+          {
+            es: "Cuando termine el agarre, realiza el COOP COUNTER en la dirección desde la que comenzó el agarre.",
+            en: "When the grab ends, perform the COOP COUNTER in the direction from which the grab started.",
+          },
+        ],
+        severity: "important",
+        videoId: "8tSIChVEYwg",
+        videoStart: 739,
+        videoEnd: 756,
+      },
+      {
+        id: "g2-pattern-front-grab",
+        title: {
+          es: "FRONT GRAB",
+          en: "FRONT GRAB",
+        },
+        summary: {
+          es: "Phetus extiende un tentáculo hacia delante y otro hacia atrás, y gira para intentar agarrar a los jugadores. Si no consigue agarrar a nadie, pero recibe un golpe, intentará agarrar de nuevo al jugador que le golpeó. Si consigue agarrar a alguien, retrocederá y pedirá un JUST GUARD.",
+          en: "Phetus extends one tentacle forward and another backward, then spins to grab players. If he fails to grab anyone but gets hit, he will attempt another grab targeting the player who hit him. If he successfully grabs someone, he will move backward and require a JUST GUARD.",
+        },
+        instructions: [
+          {
+            es: "Cuando Phetus extienda un tentáculo hacia delante y otro hacia atrás, prepárate para que gire e intente agarrarte.",
+            en: "When Phetus extends one tentacle forward and another backward, prepare for him to spin and attempt a grab.",
+          },
+          {
+            es: "Si no consigue agarrar a nadie, pero recibe un golpe, intentará agarrar de nuevo al jugador que le haya golpeado.",
+            en: "If he fails to grab anyone but gets hit, he will attempt another grab targeting the player who hit him.",
+          },
+          {
+            es: "Si consigue agarrar a alguien, se desplazará hacia atrás y pedirá un JUST GUARD.",
+            en: "If he successfully grabs someone, he will move backward and require a JUST GUARD.",
+          },
+        ],
+        severity: "important",
+        videoId: "8tSIChVEYwg",
+        videoStart: 757,
+        videoEnd: 765,
+      },
+      {
+        id: "g2-pattern-grab-and-walk",
+        title: {
+          es: "GRAB & WALK",
+          en: "GRAB & WALK",
+        },
+        summary: {
+          es: "Phetus golpea con sus tentáculos por la espalda e intenta agarrar a los jugadores cercanos. Si consigue agarrar a alguien, empieza a caminar y seguirá intentando agarrar a cualquiera que se interponga en el recorrido de sus tentáculos.",
+          en: "Phetus strikes with his tentacles behind him and attempts to grab nearby players. If he successfully grabs someone, he starts walking and continues attempting to grab anyone who gets in the path of his tentacles.",
+        },
+        instructions: [
+          {
+            es: "Cuando Phetus golpee con sus tentáculos por la espalda, mantente alerta ante el intento de agarre cercano.",
+            en: "When Phetus strikes with his tentacles behind him, watch out for the close-range grab attempt.",
+          },
+          {
+            es: "Si consigue agarrar a alguien, empezará a caminar.",
+            en: "If he successfully grabs someone, he will start walking.",
+          },
+          {
+            es: "Mientras camina, evita ponerte en el recorrido de sus tentáculos, ya que seguirá intentando agarrarte.",
+            en: "While he walks, avoid getting in the path of his tentacles, as he will keep attempting to grab you.",
+          },
+        ],
+        severity: "important",
+        videoId: "8tSIChVEYwg",
+        videoStart: 765,
+        videoEnd: 773.5,
+      },
+      {
+        id: "g2-pattern-clockwise-grab",
+        title: {
+          es: "CLOCK-WISE GRAB",
+          en: "CLOCK-WISE GRAB",
+        },
+        summary: {
+          es: "Phetus se encoge sobre sus tentáculos y hace dos brilos, uno blanco y otro lila. Después, abre los tentáculos mostrando dos lilas y dos blancos. Tendrás que moverte una hora en sentido horario desde los tentáculos lilas y alejarte de ellos, ya que la zona cercana no es segura. Al terminar, pedirá un JUST GUARD.",
+          en: "Phetus curls up over his tentacles and makes two glows, one white and one purple. He then spreads his tentacles, revealing two purple and two white ones. Move one clock position clockwise from the purple tentacles and keep your distance, as the nearby area is not a safe spot. Afterward, he will require a JUST GUARD.",
+        },
+        instructions: [
+          {
+            es: "Cuando Phetus se encoja sobre sus tentáculos y brille en blanco y lila, prepárate para identificar sus colores.",
+            en: "When Phetus curls up over his tentacles and glows white and purple, prepare to identify their colors.",
+          },
+          {
+            es: "Cuando abra los tentáculos, localiza los dos lilas. Muévete una hora en sentido horario desde su posición.",
+            en: "When he spreads his tentacles, locate the two purple ones. Move one clock position clockwise from their position.",
+          },
+          {
+            es: "Aléjate de los tentáculos lilas: la zona cercana no es un lugar seguro.",
+            en: "Keep your distance from the purple tentacles: the nearby area is not safe.",
+          },
+          {
+            es: "Después de esquivar el agarre, prepárate para realizar JUST GUARD.",
+            en: "After avoiding the grab, prepare to perform JUST GUARD.",
+          },
+          {
+            es: "Versión mejorada: después de la mecánica de las 100 barras, Phetus realizará el agarre dos veces. En la segunda, los tentáculos lilas intercambiarán su posición con los blancos. Después, pedirá JUST GUARD.",
+            en: "Enhanced version: after the 100-bar mechanic, Phetus will perform the grab twice. On the second attempt, the purple tentacles will swap positions with the white ones. He will then require JUST GUARD.",
+          },
+        ],
+        severity: "important",
+        videoId: "8tSIChVEYwg",
+        videoStart: 774,
+        videoEnd: 796.5,
+      },
+      {
+        id: "g2-pattern-purple-grab",
+        title: {
+          es: "PURPLE GRAB",
+          en: "PURPLE GRAB",
+        },
+        summary: {
+          es: "Phetus coloca dos tentáculos sobre tu cabeza, brillando en blanco, y extiende otros dos tentáculos en lila. Debes colocarte en la zona de los tentáculos blancos y entre los lilas para evitar el agarre. Si no consigue agarrar a nadie, golpeará dos veces hacia delante. Si agarra a alguien, lo lanzará.",
+          en: "Phetus positions two tentacles above your head, glowing white, and extends two other tentacles glowing purple. You must position yourself at the white tentacles and between the purple ones to avoid the grab. If he fails to grab anyone, he will strike forward twice. If he grabs someone, he will throw them.",
+        },
+        instructions: [
+          {
+            es: "Identifica los dos tentáculos blancos colocados sobre tu cabeza y los dos tentáculos lilas extendidos.",
+            en: "Identify the two white tentacles positioned above your head and the two extended purple tentacles.",
+          },
+          {
+            es: "Colócate en la zona de los tentáculos blancos y entre los lilas. Evita acercarte a los tentáculos lilas, ya que agarra a su alrededor.",
+            en: "Position yourself at the white tentacles and between the purple ones. Avoid getting close to the purple tentacles, as he grabs around them.",
+          },
+          {
+            es: "Si Phetus no consigue agarrar a nadie, golpeará dos veces hacia delante.",
+            en: "If Phetus fails to grab anyone, he will strike forward twice.",
+          },
+          {
+            es: "Si consigue agarrar a alguien, lo lanzará.",
+            en: "If he successfully grabs someone, he will throw them.",
+          },
+          {
+            es: "Versión mejorada: después de la mecánica de las 100 barras, Phetus realizará el agarre dos veces. En el segundo intento, cambiará la posición de los tentáculos lilas.",
+            en: "Enhanced version: after the 100-bar mechanic, Phetus will perform the grab twice. On the second attempt, the purple tentacles will change position.",
+          },
+        ],
+        severity: "important",
+        videoId: "8tSIChVEYwg",
+        videoStart: 797,
+        videoEnd: 820,
+      },
+      {
+        id: "g2-pattern-holding-guard-coop-counter",
+        title: {
+          es: "HOLDING GUARD + COOP COUNTER",
+          en: "HOLDING GUARD + COOP COUNTER",
+        },
+        summary: {
+          es: "Aparece la mirilla sobre Phetus y tendrás que mantener pulsado JUST GUARD. Cuando termine, pedirá un COOP COUNTER.",
+          en: "A targeting reticle appears over Phetus, and you must hold JUST GUARD. When it ends, he will require a COOP COUNTER.",
+        },
+        instructions: [
+          {
+            es: "Cuando aparezca la mirilla sobre Phetus, mantén pulsado JUST GUARD durante la mecánica.",
+            en: "When the targeting reticle appears over Phetus, hold JUST GUARD throughout the mechanic.",
+          },
+          {
+            es: "Cuando termine, preparaos para realizar el COOP COUNTER.",
+            en: "When it ends, prepare to perform the COOP COUNTER.",
+          },
+        ],
+        tips: [
+          {
+            es: "Si se realiza bien el COOP COUNTER, se reduce el STAGGER a Phetus.",
+            en: "If performed correctly the COOP COUNTER, it reduces Phetus' STAGGER.",
+          },
+        ],
+        severity: "important",
+        videoId: "8tSIChVEYwg",
+        videoStart: 821.5,
+        videoEnd: 828.5,
+      },
+      {
+        id: "g2-pattern-holding-guard-guard",
+        title: {
+          es: "HOLDING GUARD + GUARD",
+          en: "HOLDING GUARD + GUARD",
+        },
+        summary: {
+          es: "Phetus extiende los tentáculos desde atrás hacia delante y después retrocede mientras aparece la mirilla. Tendrás que mantener JUST GUARD y, al terminar, realizar otro JUST GUARD normal. Solo quienes hayan completado el HOLDING GUARD podrán realizar el segundo JUST GUARD.",
+          en: "Phetus extends his tentacles from back to front, then moves backward as the targeting reticle appears. You must hold JUST GUARD and then perform another normal JUST GUARD. Only players who completed the HOLDING GUARD can perform the second JUST GUARD.",
+        },
+        instructions: [
+          {
+            es: "Cuando Phetus extienda los tentáculos desde atrás hacia delante y retroceda, prepárate para la mirilla.",
+            en: "When Phetus extends his tentacles from back to front and moves backward, prepare for the targeting reticle.",
+          },
+          {
+            es: "Mantén pulsado JUST GUARD durante la primera parte de la mecánica.",
+            en: "Hold JUST GUARD during the first part of the mechanic.",
+          },
+          {
+            es: "Al terminar, realiza otro JUST GUARD normal. Solo pueden hacerlo los jugadores que hayan completado el HOLDING GUARD.",
+            en: "When it ends, perform another normal JUST GUARD. Only players who completed the HOLDING GUARD can perform it.",
+          },
+        ],
+        tips: [
+          {
+            es: "Si se realiza bien, reduce el STAGGER a Phetus.",
+            en: "If performed correctly, it reduces Phetus' STAGGER.",
+          },
+        ],
+        severity: "important",
+        videoId: "8tSIChVEYwg",
+        videoStart: 829,
+        videoEnd: 837,
+      },
+      {
+        id: "g2-pattern-holding-guard-counter-green-safe-spot",
+        title: {
+          es: "HOLDING GUARD + COUNTER (GREEN SAFE SPOT)",
+          en: "HOLDING GUARD + COUNTER (GREEN SAFE SPOT)",
+        },
+        summary: {
+          es: "Phetus crea un torbellino verde sobre sí mismo y aparece una zona segura verde. Entra en ella y mantén JUST GUARD cuando Phetus vaya a golpearla. Si cuatro jugadores realizan el JUST GUARD perfectamente, Phetus pedirá un COUNTER.",
+          en: "Phetus creates a green whirlwind above himself and a green safe spot appears. Move into it and hold JUST GUARD when Phetus is about to strike it. If four players perform JUST GUARD perfectly, Phetus will require a COUNTER.",
+        },
+        instructions: [
+          {
+            es: "Cuando Phetus genere el torbellino verde y aparezca la zona segura, muévete dentro de ella.",
+            en: "When Phetus creates the green whirlwind and the safe spot appears, move into it.",
+          },
+          {
+            es: "Mantén pulsado JUST GUARD cuando Phetus vaya a golpear la zona segura.",
+            en: "Hold JUST GUARD when Phetus is about to strike the safe spot.",
+          },
+          {
+            es: "Si cuatro jugadores realizan el JUST GUARD perfectamente, preparaos para hacerle COUNTER.",
+            en: "If four players perform JUST GUARD perfectly, prepare to COUNTER him.",
+          },
+        ],
+        tips: [
+          {
+            es: "Si se realiza bien el JUST GUARD, se reduce el STAGGER a Phetus.",
+            en: "If performed correctly the JUST GUARD, it reduces Phetus' STAGGER.",
+          },
+        ],
+        severity: "important",
+        videoId: "8tSIChVEYwg",
+        videoStart: 838,
+        videoEnd: 852,
+      },
+      {
+        id: "g2-holding-guard-two-man-counter-walk",
+        title: {
+          es: "HOLDING GUARD + 2-MAN COUNTER",
+          en: "HOLDING GUARD + 2-MAN COUNTER",
+        },
+        summary: {
+          es: "Aparece la mirilla sobre Phetus y extiende los tentáculos para avanzar dos pasos. Después, pide un JUST GUARD mantenido. Si dos jugadores lo realizan correctamente, Phetus pedirá un 2-MAN COUNTER mientras gira. Si nadie lo realiza correctamente, golpeará en amplio alcance.",
+          en: "A targeting reticle appears over Phetus, and he extends his tentacles to take two steps. He then requires a holding JUST GUARD. If two players perform it correctly, Phetus will require a 2-MAN COUNTER while he spins. If nobody performs the JUST GUARD correctly, he hits in wide range.",
+        },
+        instructions: [
+          {
+            es: "Cuando aparezca la mirilla, fíjate en cómo Phetus extiende los tentáculos y avanza dos pasos.",
+            en: "When the targeting reticle appears, watch as Phetus extends his tentacles and takes two steps.",
+          },
+          {
+            es: "Realiza el JUST GUARD mantenido cuando lo pida.",
+            en: "Perform the holding JUST GUARD when prompted.",
+          },
+          {
+            es: "Si entre uno y tres jugadores realizan correctamente el JUST GUARD, preparaos para hacer un 2-MAN COUNTER mientras Phetus gira.",
+            en: "If one to three players perform JUST GUARD correctly, prepare to perform a 2-MAN COUNTER while Phetus spins.",
+          },
+          {
+            es: "Si ningún jugador realiza correctamente el JUST GUARD, aléjate para evitar el golpe en amplio alcance.",
+            en: "If no player performs the JUST GUARD correctly, move away to avoid the wide-range strike.",
+          },
+        ],
+        severity: "important",
+        videoId: "8tSIChVEYwg",
+        videoStart: 852,
+        videoEnd: 863,
+      },
+    ],
 
-    rumble: [],
+    rumble: [
+      {
+        id: "g2-rumble-just-guard-left-right",
+        title: {
+          es: "JUST GUARD IZQUIERDA/DERECHA",
+          en: "JUST GUARD LEFT/RIGHT",
+        },
+        summary: {
+          es: "Al completar cada DPS Check, Phetus clavará uno de sus tentáculos hacia un lado de la plataforma. Tendrás que moverte hacia ese lado y realizar JUST GUARD cuando llegue el momento.",
+          en: "After completing each DPS Check, Phetus will slam one of his tentacles toward one side of the platform. You must move to that side and perform JUST GUARD at the right moment.",
+        },
+        instructions: [
+          {
+            es: "Cuando completes el DPS Check, fíjate en qué lado clava Phetus el tentáculo y muévete hacia ese lado.",
+            en: "After completing the DPS Check, watch which side Phetus slams his tentacle toward and move to that side.",
+          },
+          {
+            es: "Realiza JUST GUARD cuando Phetus llegue.",
+            en: "Perform JUST GUARD when Phetus arrives.",
+          },
+        ],
+        tips: [
+          {
+            es: "Quédate un poco antes del tentáculo clavado para realizar el JUST GUARD.",
+            en: "Stand slightly before the embedded tentacle to perform JUST GUARD.",
+          },
+        ],
+        severity: "important",
+        videoId: "8tSIChVEYwg",
+        videoStart: 710,
+      },
+    ],
 
     cheatsheet: {
       image: null,

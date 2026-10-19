@@ -171,7 +171,7 @@ export default function HomePage() {
                 {" "}— mention for the reference footage.
               </>
             ) : (
-              <>Clips de vídeo de{" "}
+              <>Clips del vídeo de{" "}
                 <a href="https://www.youtube.com/@memorizer92" target="_blank" rel="noopener noreferrer">
                   Memorizer
                 </a>

@@ -109,6 +109,12 @@ export default function GuideEntry({
       "STUN",
       "MEDUSA",
       "GRAB",
+      "agarrar",
+      "agarrarte",
+      "agarre",
+      "AGARRAR",
+      "AGARRARTE",
+      "AGARRE",
     ];
 
     const regex = new RegExp(`\\b(${terms.join("|")})\\b`, "gi");
@@ -163,11 +169,6 @@ export default function GuideEntry({
 
               {/* Kind tag */}
               <span className="guide-kind-tag">
-                {type === "rumble" ? (
-                  <Flame size={11} className="mr-1 inline text-orange-400" />
-                ) : type === "special-pattern" ? (
-                  <Sparkles size={11} className="mr-1 inline text-amber-300" />
-                ) : null}
                 {kindLabel}
               </span>
 

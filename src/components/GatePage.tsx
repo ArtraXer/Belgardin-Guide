@@ -82,8 +82,8 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
       gate2Tab: "GATE 02 · PHETUS AN KRAGMA",
       playersBadge: "8 PLAYERS",
       weaknessBadge: "HOLY WEAKNESS",
-      diffBadge: "NORMAL & NIGHTMARE",
-      hpBarTitle: "Boss HP Timeline",
+      diffBadge: "NORMAL · HARD · NIGHTMARE",
+      hpBarTitle: "BOSS HP TIMELINE",
     }
     : {
       back: "VOLVER AL RESUMEN DEL RAID",
@@ -111,8 +111,8 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
       gate2Tab: "PUERTA 02 · PHETUS AN KRAGMA",
       playersBadge: "8 JUGADORES",
       weaknessBadge: "DEBILIDAD A LUZ",
-      diffBadge: "NORMAL, HARD Y PESADILLA",
-      hpBarTitle: "Línea Temporal de HP",
+      diffBadge: "NORMAL · DIFÍCIL · PESADILLA",
+      hpBarTitle: "LÍNEA TEMPORAL DE BARRAS DE VIDA",
     };
 
   // Scrollspy & Back to Top listener
@@ -504,10 +504,11 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
               )}
             </div>
 
-            {/* Boss HP Milestone Timeline (Gate 1) */}
-            {gateNumber === 1 && !isFiltering && (
+            {/* Boss HP Milestone Timeline */}
+            {!isFiltering && (
               <div className="timeline-section-wrapper">
                 <BossHpTimeline
+                  gateNumber={gateNumber}
                   language={lang}
                   onSelectMilestone={(id) => {
                     const el = document.getElementById(id);
@@ -821,7 +822,7 @@ export default function GatePage({ gateNumber }: { gateNumber: 1 | 2 }) {
                 {" "}— mention for the reference footage.
               </>
             ) : (
-              <>Clips de vídeo de{" "}
+              <>Clips del vídeo de{" "}
                 <a href="https://www.youtube.com/@memorizer92" target="_blank" rel="noopener noreferrer">
                   Memorizer
                 </a>
