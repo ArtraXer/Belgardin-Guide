@@ -26,6 +26,39 @@ type GuideEntryProps = {
   onToggle?: (open: boolean) => void;
 };
 
+const RAW_TACTICAL_TERMS = [
+  "JUST GUARD",
+  "JUST GUARDS",
+  "COOP COUNTER",
+  "COUNTER",
+  "COUNTERS",
+  "STAGGER",
+  "SPACE BAR",
+  "BACK SAFE",
+  "DPS CHECK",
+  "SAFE SPOT",
+  "ONE-SHOT",
+  "WIPE",
+  "STUN",
+  "MEDUSA",
+  "GRAB",
+  "agarrará",
+  "agarrarte",
+  "agarrar",
+  "agarre",
+];
+
+// Sort terms by descending length so longer terms match before their prefixes
+const SORTED_TACTICAL_TERMS = [...new Set(RAW_TACTICAL_TERMS)].sort((a, b) => b.length - a.length);
+
+// Unicode-aware word boundaries using lookbehind and lookahead
+const TACTICAL_REGEX = new RegExp(
+  `(?<![\\p{L}\\p{N}])(${SORTED_TACTICAL_TERMS.join("|")})(?![\\p{L}\\p{N}])`,
+  "giu"
+);
+
+const TACTICAL_TERMS_SET = new Set(RAW_TACTICAL_TERMS.map((t) => t.toLowerCase()));
+
 export default function GuideEntry({
   entry,
   language,
@@ -90,36 +123,10 @@ export default function GuideEntry({
 
   // Helper to highlight tactical terms in instructions
   const highlightTacticalTerms = (instructionText: string) => {
-    const terms = [
-      "JUST GUARD",
-      "JUST GUARDS",
-      "COUNTER",
-      "COUNTERS",
-      "COOP COUNTER",
-      "STAGGER",
-      "SPACE BAR",
-      "BACK SAFE",
-      "DPS CHECK",
-      "SAFE SPOT",
-      "ONE-SHOT",
-      "WIPE",
-      "STUN",
-      "MEDUSA",
-      "GRAB",
-      "agarrar",
-      "agarrarte",
-      "agarre",
-      "agarrará.",
-      "AGARRAR",
-      "AGARRARTE",
-      "AGARRE",
-    ];
-
-    const regex = new RegExp(`\\b(${terms.join("|")})\\b`, "gi");
-    const parts = instructionText.split(regex);
+    const parts = instructionText.split(TACTICAL_REGEX);
 
     return parts.map((part, i) => {
-      const isTerm = terms.some((t) => t.toLowerCase() === part.toLowerCase());
+      const isTerm = TACTICAL_TERMS_SET.has(part.toLowerCase());
       if (isTerm) {
         return (
           <span key={i} className="tactical-keyword">

@@ -1995,39 +1995,6 @@ export const gates: Record<1 | 2, GateContent> = {
           en: "PUDDLES & GUARD",
         },
         summary: {
-          es: "Phetus coloca los tentáculos formando una mariposa y aparecen charcos. Tendrás que hacer JUST GUARD a la bola que sostiene delante. Después, se desplazará mientras vuelven a aparecer charcos y pedirá otro JUST GUARD cuando vaya a golpear la bola, aproximadamente 1,5 segundos después del brillo.",
-          en: "Phetus positions his tentacles in a butterfly shape, and puddles appear. You must perform JUST GUARD on the orb he holds in front of him. Then, he will move while more puddles appear and require another JUST GUARD when he is about to strike the orb, approximately 1.5 seconds after the flash.",
-        },
-        instructions: [
-          {
-            es: "Cuando Phetus coloque los tentáculos formando una mariposa, esquiva los charcos que aparezcan.",
-            en: "When Phetus positions his tentacles in a butterfly shape, dodge the puddles that appear.",
-          },
-          {
-            es: "Realiza JUST GUARD a la bola que sostiene delante.",
-            en: "Perform JUST GUARD on the orb he holds in front of him.",
-          },
-          {
-            es: "Después, Phetus se desplazará mientras aparecen más charcos. Sigue esquivándolos.",
-            en: "Phetus will then move while more puddles appear. Keep dodging them.",
-          },
-          {
-            es: "Cuando brille, espera aproximadamente 1,5 segundos y realiza el segundo JUST GUARD justo cuando Phetus vaya a golpearla.",
-            en: "When it flashes, wait approximately 1.5 seconds and perform the second JUST GUARD just as Phetus is about to strike it.",
-          },
-        ],
-        severity: "important",
-        videoId: "8tSIChVEYwg",
-        videoStart: 874,
-        videoEnd: 885,
-      },
-      {
-        id: "g2-puddles-guard",
-        title: {
-          es: "PUDDLES + GUARD",
-          en: "PUDDLES + GUARD",
-        },
-        summary: {
           es: "Phetus coloca los tentáculos formando una mariposa y aparecen charcos. Tendrás que hacer JUST GUARD a la bola que sostiene delante. Después, se desplazará mientras aparecen más charcos y pedirá otro JUST GUARD cuando vaya a golpear la bola, aproximadamente 1,5 segundos después del brillo. En la versión mejorada, tras la mecánica de las 100 barras, el orden de los JUST GUARDS se invierte.",
           en: "Phetus positions his tentacles in a butterfly shape, and puddles appear. You must perform JUST GUARD on the orb he holds in front of him. Then, he moves while more puddles appear and requires another JUST GUARD when he is about to strike the orb, approximately 1.5 seconds after the flash. In the enhanced version, after the 100-bar mechanic, the order of the JUST GUARDS is reversed.",
         },
@@ -2058,7 +2025,143 @@ export const gates: Record<1 | 2, GateContent> = {
         severity: "normal",
         videoId: "8tSIChVEYwg",
         videoStart: 874,
-        videoEnd: 898,
+        videoEnd: 897,
+      },
+      {
+        id: "g2-pattern-hole",
+        title: {
+          es: "HOLE",
+          en: "HOLE",
+        },
+        summary: {
+          es: "Phetus encoge los tentáculos y lanza cuatro bolas en cada dirección. Mira hacia una de ellas y golpea a ambos lados, pudiendo empujarte. Después, recoge esa bola y golpea el suelo, creando un agujero por el que puedes caer y morir.",
+          en: "Phetus retracts his tentacles and launches four orbs in each direction. He looks toward one of them and strikes on both sides, potentially knocking you back. Then, he picks up that orb and slams it into the ground, creating a hole you can fall into and die.",
+        },
+        instructions: [
+          {
+            es: "Cuando Phetus encoja los tentáculos y lance las bolas, prepárate para los golpes laterales.",
+            en: "When Phetus retracts his tentacles and launches the orbs, prepare for the side strikes.",
+          },
+          {
+            es: "Fíjate en la bola hacia la que mira Phetus. Golpeará a ambos lados y puede empujarte, así que evita los ataques.",
+            en: "Watch which orb Phetus looks toward. He will strike on both sides and can knock you back, so avoid the attacks.",
+          },
+          {
+            es: "Después, Phetus recogerá esa bola y golpeará el suelo, creando un agujero. Aléjate del agujero para evitar caer y morir.",
+            en: "Phetus will then pick up that orb and slam it into the ground, creating a hole. Stay away from the hole to avoid falling in and dying.",
+          },
+        ],
+        severity: "important",
+        videoId: "8tSIChVEYwg",
+        videoStart: 898,
+        videoEnd: 910,
+      },
+      {
+        id: "g2-pattern-bulldoze",
+        title: {
+          es: "BULLDOZE",
+          en: "BULLDOZE",
+        },
+        summary: {
+          es: "Phetus clava cuatro tentáculos en el suelo y carga dos veces, empujando a los jugadores a su paso. Después, golpea los laterales. En la versión mejorada, tras la mecánica de las 100 barras, carga tres veces, aparecen charcos verdes que te levantan y termina con un ataque en abanico cuya única zona segura es la espalda.",
+          en: "Phetus plants four tentacles into the ground and charges twice, pushing players in his path. He then strikes the sides. In the enhanced version, after the 100-bar mechanic, he charges three times, green puddles appear that launch you into the air, and he finishes with a fan-shaped attack whose only safe spot is behind him.",
+        },
+        instructions: [
+          {
+            es: "Cuando Phetus clave los cuatro tentáculos en el suelo, prepárate para sus dos cargas.",
+            en: "When Phetus plants all four tentacles into the ground, prepare for his two charges.",
+          },
+          {
+            es: "Evita las cargas, ya que pueden empujarte. Después, ten cuidado con los golpes laterales.",
+            en: "Avoid the charges, as they can knock you back. Then, watch out for the side strikes.",
+          },
+          {
+            es: "Versión mejorada: después de la mecánica de las 100 barras, Phetus cargará tres veces.",
+            en: "Enhanced version: after the 100-bar mechanic, Phetus will charge three times.",
+          },
+          {
+            es: "Durante la versión mejorada, esquiva los charcos verdes que te levantan.",
+            en: "During the enhanced version, dodge the green puddles that launch you into the air.",
+          },
+          {
+            es: "Al terminar, Phetus golpeará en abanico. La espalda es la única zona segura.",
+            en: "At the end, Phetus will perform a fan-shaped attack. Behind him is the only safe spot.",
+          },
+        ],
+        tips: [
+          {
+            es: "Cuando se mejora solo es la espalda zona segura, en su forma normal también lo es. Acostumbrate a ir a la espalda siempre en este ataque.",
+            en: "",
+          }
+        ],
+        severity: "normal",
+        videoId: "8tSIChVEYwg",
+        videoStart: 911,
+        videoEnd: 931,
+      },
+      {
+        id: "g2-pattern-holes-guard",
+        title: {
+          es: "HOLES + GUARD",
+          en: "HOLES + GUARD",
+        },
+        summary: {
+          es: "Phetus encoge los tentáculos y brilla de color blanco. Después, provoca una lluvia de charcos que genera varios agujeros en el suelo y pide realizar dos JUST GUARDS consecutivos.",
+          en: "Phetus retracts his tentacles and glows white. He then unleashes a rain of puddles that creates several holes in the ground and requires two consecutive JUST GUARDS.",
+        },
+        instructions: [
+          {
+            es: "Cuando Phetus encoja los tentáculos y brille de color blanco, prepárate para la lluvia de charcos.",
+            en: "When Phetus retracts his tentacles and glows white, prepare for the rain of puddles.",
+          },
+          {
+            es: "Esquiva los charcos y ten cuidado con los agujeros que aparecen en el suelo para evitar caer en ellos.",
+            en: "Dodge the puddles and watch out for the holes that appear in the ground to avoid falling into them.",
+          },
+          {
+            es: "Después, realiza los dos JUST GUARDS consecutivos que pide Phetus.",
+            en: "Then, perform the two consecutive JUST GUARDS required by Phetus.",
+          },
+        ],
+        tips: [
+          {
+            es: "Ponte donde no hayan agujeros, si fallas el JUST GUARD podrias caerte de la plataforma o por los agujeros.",
+            en: "Position yourself away from any holes, if you miss the JUST GUARD, you could fall off the platform or into one of the holes.",
+          }
+        ],
+        severity: "important",
+        videoId: "8tSIChVEYwg",
+        videoStart: 932,
+        videoEnd: 945,
+      },
+      {
+        id: "g2-pattern-back-tumble",
+        title: {
+          es: "BACK TUMBLE",
+          en: "BACK TUMBLE",
+        },
+        summary: {
+          es: "Phetus clava dos tentáculos y se desplaza hacia atrás dos veces, golpeando en círculo y empujando a los jugadores que reciben el impacto. Después, golpea el suelo y crea una zona segura cerca de él.",
+          en: "Phetus plants two tentacles and moves backward twice, performing circular attacks that knock any players hit. He then slams the ground, creating a safe zone close to him.",
+        },
+        instructions: [
+          {
+            es: "Cuando Phetus clave los dos tentáculos, prepárate para sus dos desplazamientos hacia atrás.",
+            en: "When Phetus plants both tentacles, prepare for his two backward movements.",
+          },
+          {
+            es: "Esquiva los golpes circulares durante ambos desplazamientos para evitar que te empujen.",
+            en: "Dodge the circular attacks during both movements to avoid being knocked.",
+          },
+          {
+            es: "Después del segundo desplazamiento, Phetus golpeará el suelo. Acércate a él para colocarte en la zona segura.",
+            en: "After the second movement, Phetus will slam the ground. Move close to him to reach the safe zone.",
+          },
+        ],
+        severity: "important",
+        videoId: "8tSIChVEYwg",
+        videoStart: 946,
+        videoEnd: 954,
       },
     ],
 
